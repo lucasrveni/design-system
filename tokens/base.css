@@ -1,0 +1,43 @@
+/*
+ * Estilo inicial da página. Bom para projeto novo. Em sistema que já existe,
+ * confira tela a tela antes de importar: este arquivo muda o que se vê.
+ */
+body {
+  margin: 0;
+  background: var(--ds-cinza-claro);
+  color: var(--ds-grafite);
+  font-family: var(--ds-fonte-texto);
+  font-size: var(--ds-texto-16);
+  line-height: var(--ds-linha-texto);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--ds-fonte-titulo);
+  line-height: var(--ds-linha-titulo);
+}
+
+h1 {
+  font-size: var(--ds-texto-titulo-pagina);
+}
+
+a {
+  color: var(--ds-azul-institucional);
+}
+
+:focus-visible {
+  outline: var(--ds-foco);
+  outline-offset: var(--ds-foco-distancia);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

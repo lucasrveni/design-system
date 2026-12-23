@@ -1,0 +1,134 @@
+/*
+ * Tokens do design system. Só variáveis: importar este arquivo não muda nenhuma
+ * tela. O prefixo --ds- evita choque com as variáveis que o sistema já tem.
+ *
+ * O perfil (público ou interno) se escolhe com o atributo data-perfil.
+ * Sem o atributo, vale o público. Ver docs/perfis.md.
+ */
+
+:root {
+  /* Marca */
+  --ds-verde-mato-grosso: #00a859;
+  --ds-verde-botao: #008848;
+  --ds-verde-texto: #007e43;
+  --ds-verde-ativo: #006b39;
+  --ds-azul-institucional: #0f3b66;
+  --ds-amarelo-ouro: #f59e0b;
+
+  /* Texto, linhas e fundos */
+  --ds-grafite: #1e293b;
+  --ds-cinza-escuro: #475569;
+  --ds-cinza-medio: #64748b;
+  --ds-borda-campo: #7c8ba1;
+  --ds-borda: #e2e8f0;
+  --ds-cinza-fundo: #f1f5f9;
+  --ds-cinza-claro: #f8fafc;
+  --ds-branco: #ffffff;
+  --ds-sobreposicao: rgb(15 23 42 / 0.55);
+
+  /* Situações: cor (faixa e borda), fundo e texto (texto e ícone) */
+  --ds-sucesso-cor: #00a859;
+  --ds-sucesso-fundo: #e8f5e9;
+  --ds-sucesso-texto: #007e43;
+  --ds-informacao-cor: #0f3b66;
+  --ds-informacao-fundo: #e0f2fe;
+  --ds-informacao-texto: #0f3b66;
+  --ds-aviso-cor: #f59e0b;
+  --ds-aviso-fundo: #fef3c7;
+  --ds-aviso-texto: #986207;
+  --ds-grave-cor: #b4400a;
+  --ds-grave-fundo: #ffedd5;
+  --ds-grave-texto: #b4400a;
+  --ds-erro-cor: #dc2626;
+  --ds-erro-fundo: #fee2e2;
+  --ds-erro-texto: #ca2323;
+  --ds-neutro-cor: #64748b;
+  --ds-neutro-fundo: #f1f5f9;
+  --ds-neutro-texto: #475569;
+
+  /* Séries de gráfico, nesta ordem */
+  --ds-serie-1: #1f6fb5;
+  --ds-serie-2: #c2256b;
+  --ds-serie-3: #c77700;
+  --ds-serie-4: #0e9aa7;
+  --ds-serie-5: #7c3aed;
+  --ds-serie-6: #2e9e3a;
+
+  /* Fontes */
+  --ds-fonte-texto: 'Inter', system-ui, sans-serif;
+  --ds-fonte-titulo: 'Montserrat', 'Inter', system-ui, sans-serif;
+  --ds-fonte-codigo: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+  /* Tamanhos de texto, em rem para respeitar o ajuste da pessoa no navegador */
+  --ds-texto-12: 0.75rem;
+  --ds-texto-14: 0.875rem;
+  --ds-texto-16: 1rem;
+  --ds-texto-18: 1.125rem;
+  --ds-texto-20: 1.25rem;
+  --ds-texto-24: 1.5rem;
+  --ds-texto-30: 1.875rem;
+  --ds-texto-36: 2.25rem;
+  --ds-linha-texto: 1.5;
+  --ds-linha-titulo: 1.25;
+
+  /* Espaços */
+  --ds-espaco-4: 4px;
+  --ds-espaco-8: 8px;
+  --ds-espaco-12: 12px;
+  --ds-espaco-16: 16px;
+  --ds-espaco-24: 24px;
+  --ds-espaco-32: 32px;
+  --ds-espaco-48: 48px;
+  --ds-espaco-64: 64px;
+
+  /* Cantos e sombras */
+  --ds-canto-campo: 6px;
+  --ds-canto-cartao: 12px;
+  --ds-canto-selo: 999px;
+  --ds-sombra-cartao: 0 1px 2px rgb(15 23 42 / 0.06);
+  --ds-sombra-menu: 0 8px 24px rgb(15 23 42 / 0.12);
+  --ds-sombra-dialogo: 0 24px 64px rgb(15 59 102 / 0.32);
+
+  /* Camadas. Menu e card ficam acima do diálogo porque também abrem dentro dele. */
+  --ds-camada-cabecalho: 100;
+  --ds-camada-dialogo: 200;
+  --ds-camada-menu: 300;
+  --ds-camada-aviso-rapido: 400;
+
+  /* Movimento e foco */
+  --ds-duracao: 200ms;
+  --ds-foco: 3px solid var(--ds-azul-institucional);
+  --ds-foco-distancia: 2px;
+}
+
+/* Público: telas para o cidadão, pensadas primeiro para o celular. */
+:root,
+[data-perfil='publico'] {
+  --ds-altura-controle: 48px;
+  --ds-altura-controle-pequeno: 44px;
+  --ds-texto-titulo-pagina: var(--ds-texto-30);
+  --ds-texto-tabela: var(--ds-texto-16);
+  --ds-respiro-celula: 16px;
+  --ds-respiro-cartao: 24px;
+  --ds-espaco-blocos: 24px;
+  --ds-espaco-secoes: 48px;
+}
+
+/* Interno: telas de trabalho da equipe, com tabela e muita informação. */
+[data-perfil='interno'] {
+  --ds-altura-controle: 44px;
+  --ds-altura-controle-pequeno: 32px;
+  --ds-texto-titulo-pagina: var(--ds-texto-24);
+  --ds-texto-tabela: var(--ds-texto-14);
+  --ds-respiro-celula: 12px;
+  --ds-respiro-cartao: 16px;
+  --ds-espaco-blocos: 16px;
+  --ds-espaco-secoes: 32px;
+}
+
+/* No toque, nada fica menor que 44 px, nem no perfil interno. */
+@media (pointer: coarse) {
+  [data-perfil='interno'] {
+    --ds-altura-controle-pequeno: 44px;
+  }
+}

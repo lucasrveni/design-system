@@ -1,0 +1,68 @@
+/*
+ * Para quem usa Tailwind 4: os tokens viram classes, como bg-ds-verde-botao,
+ * text-ds-erro-texto, rounded-ds-cartao e min-h-ds-controle.
+ * Importe depois do tailwindcss e do tokens.css.
+ */
+@theme inline {
+  --color-ds-verde-mato-grosso: var(--ds-verde-mato-grosso);
+  --color-ds-verde-botao: var(--ds-verde-botao);
+  --color-ds-verde-texto: var(--ds-verde-texto);
+  --color-ds-verde-ativo: var(--ds-verde-ativo);
+  --color-ds-azul-institucional: var(--ds-azul-institucional);
+  --color-ds-amarelo-ouro: var(--ds-amarelo-ouro);
+  --color-ds-grafite: var(--ds-grafite);
+  --color-ds-cinza-escuro: var(--ds-cinza-escuro);
+  --color-ds-cinza-medio: var(--ds-cinza-medio);
+  --color-ds-borda-campo: var(--ds-borda-campo);
+  --color-ds-borda: var(--ds-borda);
+  --color-ds-cinza-fundo: var(--ds-cinza-fundo);
+  --color-ds-cinza-claro: var(--ds-cinza-claro);
+  --color-ds-branco: var(--ds-branco);
+  --color-ds-sobreposicao: var(--ds-sobreposicao);
+  --color-ds-sucesso-cor: var(--ds-sucesso-cor);
+  --color-ds-sucesso-fundo: var(--ds-sucesso-fundo);
+  --color-ds-sucesso-texto: var(--ds-sucesso-texto);
+  --color-ds-informacao-cor: var(--ds-informacao-cor);
+  --color-ds-informacao-fundo: var(--ds-informacao-fundo);
+  --color-ds-informacao-texto: var(--ds-informacao-texto);
+  --color-ds-aviso-cor: var(--ds-aviso-cor);
+  --color-ds-aviso-fundo: var(--ds-aviso-fundo);
+  --color-ds-aviso-texto: var(--ds-aviso-texto);
+  --color-ds-grave-cor: var(--ds-grave-cor);
+  --color-ds-grave-fundo: var(--ds-grave-fundo);
+  --color-ds-grave-texto: var(--ds-grave-texto);
+  --color-ds-erro-cor: var(--ds-erro-cor);
+  --color-ds-erro-fundo: var(--ds-erro-fundo);
+  --color-ds-erro-texto: var(--ds-erro-texto);
+  --color-ds-neutro-cor: var(--ds-neutro-cor);
+  --color-ds-neutro-fundo: var(--ds-neutro-fundo);
+  --color-ds-neutro-texto: var(--ds-neutro-texto);
+  --color-ds-serie-1: var(--ds-serie-1);
+  --color-ds-serie-2: var(--ds-serie-2);
+  --color-ds-serie-3: var(--ds-serie-3);
+  --color-ds-serie-4: var(--ds-serie-4);
+  --color-ds-serie-5: var(--ds-serie-5);
+  --color-ds-serie-6: var(--ds-serie-6);
+
+  --font-ds-texto: var(--ds-fonte-texto);
+  --font-ds-titulo: var(--ds-fonte-titulo);
+  --font-ds-codigo: var(--ds-fonte-codigo);
+
+  --text-ds-titulo-pagina: var(--ds-texto-titulo-pagina);
+  --text-ds-tabela: var(--ds-texto-tabela);
+
+  --radius-ds-campo: var(--ds-canto-campo);
+  --radius-ds-cartao: var(--ds-canto-cartao);
+  --radius-ds-selo: var(--ds-canto-selo);
+
+  --shadow-ds-cartao: var(--ds-sombra-cartao);
+  --shadow-ds-menu: var(--ds-sombra-menu);
+  --shadow-ds-dialogo: var(--ds-sombra-dialogo);
+
+  --spacing-ds-controle: var(--ds-altura-controle);
+  --spacing-ds-controle-pequeno: var(--ds-altura-controle-pequeno);
+  --spacing-ds-celula: var(--ds-respiro-celula);
+  --spacing-ds-cartao: var(--ds-respiro-cartao);
+  --spacing-ds-blocos: var(--ds-espaco-blocos);
+  --spacing-ds-secoes: var(--ds-espaco-secoes);
+}

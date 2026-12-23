@@ -1,0 +1,16 @@
+/* Inter e Montserrat, só com os caracteres latinos (cobrem o português). */
+@font-face {
+  font-family: 'Inter';
+  src: url('./fontes/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('./fontes/montserrat-latin.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
