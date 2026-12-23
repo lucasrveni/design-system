@@ -1,0 +1,12 @@
+export declare const IconeCerto: () => import("react").JSX.Element;
+export declare const IconeRelogio: () => import("react").JSX.Element;
+export declare const IconeInfo: () => import("react").JSX.Element;
+export declare const IconeErro: () => import("react").JSX.Element;
+export declare const IconeNeutro: () => import("react").JSX.Element;
+export declare const IconeAviso: () => import("react").JSX.Element;
+export declare const IconeGrave: () => import("react").JSX.Element;
+export declare const IconeFechar: () => import("react").JSX.Element;
+export declare const IconeAnterior: () => import("react").JSX.Element;
+export declare const IconeProxima: () => import("react").JSX.Element;
+export declare const IconeCarregando: () => import("react").JSX.Element;
+export declare const IconePasta: () => import("react").JSX.Element;

@@ -37,8 +37,9 @@ Depois é só usar o token. Ele muda de valor sozinho:
 }
 ```
 
-**Cuidado com diálogos e menus.** Muitas bibliotecas os desenham no fim da página, fora da
-área com o perfil. Nesse caso, repita o atributo no diálogo ou coloque-o no `<html>`.
+**Cuidado com diálogos e menus de outras bibliotecas.** Muitas os desenham no fim da página,
+fora da área com o perfil. Nesse caso, repita o atributo no diálogo ou coloque-o no `<html>`.
+Os [componentes React](react.md) desta base não têm esse problema.
 
 ## Na dúvida
 

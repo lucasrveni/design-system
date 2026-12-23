@@ -1,16 +1,54 @@
 {
   "name": "design-system-prefeitura",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Base de design e de desempenho para os sistemas da Prefeitura",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./componentes.css": "./componentes/componentes.css",
     "./tokens.css": "./tokens/tokens.css",
     "./fontes.css": "./tokens/fontes.css",
     "./base.css": "./tokens/base.css",
     "./tailwind.css": "./tokens/tailwind.css"
   },
-  "files": ["tokens"],
-  "scripts": { "test": "node --test testes/*.test.mjs" }
+  "files": [
+    "dist",
+    "tokens",
+    "componentes/componentes.css",
+    "licencas"
+  ],
+  "scripts": {
+    "gerar": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc",
+    "tipos": "tsc --noEmit -p testes/tsconfig.json && tsc --noEmit -p testes/react18/tsconfig.json",
+    "exemplo": "node exemplos/montar.mjs",
+    "test": "node --test testes/*.test.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2"
+  }
 }

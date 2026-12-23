@@ -1,7 +1,8 @@
 # Componentes
 
-O que usar em cada situação. Vale para qualquer tecnologia. O pacote React ainda não
-existe; quando existir, vai seguir esta página.
+O que usar em cada situação. Vale para qualquer tecnologia. Usa React? Eles já vêm
+[prontos](react.md). Não usa? Aproveite o estilo, como em
+[`exemplos/perfis.html`](../exemplos/perfis.html).
 
 ## Botões
 

@@ -7,87 +7,67 @@
     <link rel="stylesheet" href="../tokens/fontes.css" />
     <link rel="stylesheet" href="../tokens/tokens.css" />
     <link rel="stylesheet" href="../tokens/base.css" />
+    <link rel="stylesheet" href="../componentes/componentes.css" />
     <style>
-      /* Só para este exemplo. Todos os valores vêm dos tokens. */
-      .pagina { max-width: 1280px; margin: 0 auto; padding: var(--ds-espaco-24) var(--ds-espaco-16); }
-      .lado-a-lado { display: grid; gap: var(--ds-espaco-32); grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); align-items: start; margin-top: var(--ds-espaco-32); }
-      .area { display: grid; gap: var(--ds-espaco-blocos); min-width: 0; }
-      .area h2 { margin: 0; font-size: var(--ds-texto-titulo-pagina); }
-      .area p { margin: 0; }
-      .cartao { display: grid; gap: var(--ds-espaco-16); min-width: 0; padding: var(--ds-respiro-cartao); background: var(--ds-branco); border: 1px solid var(--ds-borda); border-radius: var(--ds-canto-cartao); box-shadow: var(--ds-sombra-cartao); }
-      .cartao h3 { margin: 0; font-size: var(--ds-texto-18); }
-      .campo { display: grid; gap: var(--ds-espaco-4); }
-      .campo label { font-weight: 600; font-size: var(--ds-texto-14); }
-      .campo input { box-sizing: border-box; width: 100%; min-height: var(--ds-altura-controle); padding: 0 var(--ds-espaco-12); font: inherit; color: inherit; background: var(--ds-branco); border: 1px solid var(--ds-borda-campo); border-radius: var(--ds-canto-campo); }
-      .campo input[aria-invalid='true'] { border-color: var(--ds-erro-texto); }
-      .campo .erro { color: var(--ds-erro-texto); font-size: var(--ds-texto-14); }
-      .acoes { display: flex; flex-wrap: wrap; gap: var(--ds-espaco-8); }
-      .botao { min-height: var(--ds-altura-controle); padding: 0 var(--ds-espaco-16); font: inherit; font-weight: 600; cursor: pointer; border: 1px solid var(--ds-borda-campo); border-radius: var(--ds-canto-campo); background: var(--ds-branco); color: var(--ds-azul-institucional); }
-      .botao:hover { background: var(--ds-cinza-fundo); }
-      .botao.principal { background: var(--ds-verde-botao); border-color: var(--ds-verde-botao); color: var(--ds-branco); }
-      .botao.principal:hover { background: var(--ds-verde-texto); }
-      .botao.pequeno { min-height: var(--ds-altura-controle-pequeno); padding: 0 var(--ds-espaco-12); font-size: var(--ds-texto-14); }
-      .rolagem { position: relative; overflow-x: auto; }
-      table { width: 100%; border-collapse: collapse; font-size: var(--ds-texto-tabela); }
-      .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-      th, td { padding: var(--ds-respiro-celula); text-align: left; white-space: nowrap; border-bottom: 1px solid var(--ds-borda); }
-      th { background: var(--ds-cinza-fundo); color: var(--ds-cinza-escuro); }
-      .numero { text-align: right; font-variant-numeric: tabular-nums; }
-      .selos { display: flex; flex-wrap: wrap; gap: var(--ds-espaco-8); }
-      .selo { display: inline-flex; align-items: center; gap: var(--ds-espaco-4); padding: var(--ds-espaco-4) var(--ds-espaco-12); font-size: var(--ds-texto-14); font-weight: 600; border-radius: var(--ds-canto-selo); }
-      .selo svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-      .sucesso { background: var(--ds-sucesso-fundo); color: var(--ds-sucesso-texto); }
-      .informacao { background: var(--ds-informacao-fundo); color: var(--ds-informacao-texto); }
-      .aviso { background: var(--ds-aviso-fundo); color: var(--ds-aviso-texto); }
-      .grave { background: var(--ds-grave-fundo); color: var(--ds-grave-texto); }
-      .erro-selo { background: var(--ds-erro-fundo); color: var(--ds-erro-texto); }
-      .neutro { background: var(--ds-neutro-fundo); color: var(--ds-neutro-texto); }
+      /* Só a arrumação deste exemplo. */
+      main { max-width: 1280px; margin: 0 auto; padding: var(--ds-espaco-24) var(--ds-espaco-16); }
+      #tema { max-width: 240px; }
+      #areas { display: grid; gap: var(--ds-espaco-32); grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); align-items: start; margin-top: var(--ds-espaco-32); }
+      #areas > section { display: grid; gap: var(--ds-espaco-blocos); min-width: 0; }
+      #areas h2 { margin: 0; font-size: var(--ds-texto-titulo-pagina); }
+      #areas p { margin: 0; }
     </style>
   </head>
   <body>
-    <main class="pagina">
+    <main>
       <h1>Os dois perfis, lado a lado</h1>
-      <p>O conteúdo e o CSS são os mesmos. Só muda o atributo <code>data-perfil</code>.</p>
-      <div class="lado-a-lado" id="areas"></div>
+      <p>Só HTML e CSS, sem React. O conteúdo é o mesmo. O que muda é o atributo <code>data-perfil</code>.</p>
+      <div class="ds-campo" id="tema">
+        <label class="ds-campo-rotulo" for="escolha-do-tema">Aparência</label>
+        <select class="ds-entrada" id="escolha-do-tema">
+          <option value="claro">Claro</option>
+          <option value="escuro">Escuro</option>
+          <option value="auto">Igual ao aparelho</option>
+        </select>
+      </div>
+      <div id="areas"></div>
     </main>
 
-    <!-- Ícones do Lucide (https://lucide.dev), licença ISC. -->
+    <!-- Ícones do Lucide (https://lucide.dev). Licença em licencas/lucide.txt. -->
     <template id="conteudo">
-      <div class="cartao">
-        <h3>Consultar pedido</h3>
-        <div class="campo">
-          <label>CPF</label>
-          <input inputmode="numeric" value="000.000.000" aria-invalid="true" />
-          <p class="erro">O CPF tem 11 números. Faltam 2.</p>
+      <div class="ds-cartao">
+        <h3 class="ds-cartao-titulo">Consultar pedido</h3>
+        <div class="ds-campo">
+          <label class="ds-campo-rotulo">CPF</label>
+          <input class="ds-entrada" inputmode="numeric" value="000.000.000" aria-invalid="true" />
+          <span class="ds-campo-erro">O CPF tem 11 números. Faltam 2.</span>
         </div>
-        <div class="acoes">
-          <button class="botao principal" type="button">Consultar pedido</button>
-          <button class="botao" type="button">Limpar</button>
-        </div>
-      </div>
-      <div class="cartao">
-        <h3>Situações</h3>
-        <div class="selos">
-          <span class="selo sucesso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>Aprovado</span>
-          <span class="selo informacao"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>Em análise</span>
-          <span class="selo aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4M12 17h.01" /></svg>Falta documento</span>
-          <span class="selo grave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86zM12 8v4M12 16h.01" /></svg>Prazo no fim</span>
-          <span class="selo erro-selo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6M9 9l6 6" /></svg>Negado</span>
-          <span class="selo neutro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M8 12h8" /></svg>Cancelado</span>
+        <div class="ds-acoes">
+          <button class="ds-botao ds-botao-principal" type="button">Consultar pedido</button>
+          <button class="ds-botao ds-botao-secundario" type="button">Limpar</button>
         </div>
       </div>
-      <div class="cartao">
-        <h3>Pedidos</h3>
-        <div class="rolagem" role="region" tabindex="0">
-          <table>
-            <caption class="so-leitor">Pedidos, com serviço e taxa</caption>
+      <div class="ds-cartao">
+        <h3 class="ds-cartao-titulo">Pedidos</h3>
+        <div class="ds-tabela-moldura" role="region" tabindex="0">
+          <table class="ds-tabela">
+            <caption class="ds-so-leitor">Pedidos, com situação e taxa</caption>
             <thead>
-              <tr><th scope="col">Protocolo</th><th scope="col">Serviço</th><th scope="col" class="numero">Taxa</th><th scope="col">Ação</th></tr>
+              <tr><th scope="col">Protocolo</th><th scope="col">Situação</th><th scope="col" class="ds-numero">Taxa</th><th scope="col">Ação</th></tr>
             </thead>
             <tbody>
-              <tr><td>0001</td><td>Alvará</td><td class="numero">R$ 1.234,56</td><td><button class="botao pequeno" type="button" aria-label="Abrir o pedido 0001">Abrir</button></td></tr>
-              <tr><td>0002</td><td>Certidão</td><td class="numero">R$ 45,00</td><td><button class="botao pequeno" type="button" aria-label="Abrir o pedido 0002">Abrir</button></td></tr>
-              <tr><td>0003</td><td>Licença</td><td class="numero">Sem taxa definida</td><td><button class="botao pequeno" type="button" aria-label="Abrir o pedido 0003">Abrir</button></td></tr>
+              <tr>
+                <td>0001</td>
+                <td><span class="ds-selo ds-tom-sucesso"><svg class="ds-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg>Aprovado</span></td>
+                <td class="ds-numero">R$ 1.234,56</td>
+                <td><button class="ds-botao ds-botao-secundario ds-botao-pequeno" type="button" aria-label="Abrir o pedido 0001">Abrir</button></td>
+              </tr>
+              <tr>
+                <td>0002</td>
+                <td><span class="ds-selo ds-tom-informacao"><svg class="ds-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>Em análise</span></td>
+                <td class="ds-numero">Sem taxa definida</td>
+                <td><button class="ds-botao ds-botao-secundario ds-botao-pequeno" type="button" aria-label="Abrir o pedido 0002">Abrir</button></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -101,19 +81,21 @@
       ];
       for (const [perfil, titulo, texto] of perfis) {
         const area = document.createElement('section');
-        area.className = 'area';
         area.dataset.perfil = perfil;
         area.innerHTML = `<h2>${titulo}</h2><p>${texto}</p>`;
         area.append(document.getElementById('conteudo').content.cloneNode(true));
         const campo = area.querySelector('input');
-        const erro = area.querySelector('.erro');
+        const erro = area.querySelector('.ds-campo-erro');
         campo.id = `cpf-${perfil}`;
         erro.id = `cpf-${perfil}-erro`;
         campo.setAttribute('aria-describedby', erro.id);
         area.querySelector('label').htmlFor = campo.id;
-        area.querySelector('.rolagem').setAttribute('aria-label', `Pedidos, perfil ${titulo.toLowerCase()}`);
+        area.querySelector('.ds-tabela-moldura').setAttribute('aria-label', `Pedidos, perfil ${titulo.toLowerCase()}`);
         document.getElementById('areas').append(area);
       }
+      document.getElementById('escolha-do-tema').addEventListener('change', (evento) => {
+        document.documentElement.dataset.tema = evento.target.value;
+      });
     </script>
   </body>
 </html>

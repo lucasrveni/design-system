@@ -1,24 +1,28 @@
 /*
- * Para quem usa Tailwind 4: os tokens viram classes, como bg-ds-verde-botao,
+ * Para quem usa Tailwind 4: os tokens viram classes, como bg-ds-principal,
  * text-ds-erro-texto, rounded-ds-cartao e min-h-ds-controle.
  * Importe depois do tailwindcss e do tokens.css.
  */
 @theme inline {
-  --color-ds-verde-mato-grosso: var(--ds-verde-mato-grosso);
-  --color-ds-verde-botao: var(--ds-verde-botao);
-  --color-ds-verde-texto: var(--ds-verde-texto);
-  --color-ds-verde-ativo: var(--ds-verde-ativo);
-  --color-ds-azul-institucional: var(--ds-azul-institucional);
-  --color-ds-amarelo-ouro: var(--ds-amarelo-ouro);
-  --color-ds-grafite: var(--ds-grafite);
-  --color-ds-cinza-escuro: var(--ds-cinza-escuro);
-  --color-ds-cinza-medio: var(--ds-cinza-medio);
+  --color-ds-fundo: var(--ds-fundo);
+  --color-ds-fundo-suave: var(--ds-fundo-suave);
+  --color-ds-superficie: var(--ds-superficie);
+  --color-ds-sobreposicao: var(--ds-sobreposicao);
+  --color-ds-texto: var(--ds-texto);
+  --color-ds-texto-secundario: var(--ds-texto-secundario);
+  --color-ds-texto-apoio: var(--ds-texto-apoio);
+  --color-ds-link: var(--ds-link);
   --color-ds-borda-campo: var(--ds-borda-campo);
   --color-ds-borda: var(--ds-borda);
-  --color-ds-cinza-fundo: var(--ds-cinza-fundo);
-  --color-ds-cinza-claro: var(--ds-cinza-claro);
-  --color-ds-branco: var(--ds-branco);
-  --color-ds-sobreposicao: var(--ds-sobreposicao);
+  --color-ds-marca: var(--ds-marca);
+  --color-ds-marca-texto: var(--ds-marca-texto);
+  --color-ds-destaque: var(--ds-destaque);
+  --color-ds-menu-ativo: var(--ds-menu-ativo);
+  --color-ds-principal: var(--ds-principal);
+  --color-ds-principal-ponteiro: var(--ds-principal-ponteiro);
+  --color-ds-perigo: var(--ds-perigo);
+  --color-ds-perigo-ponteiro: var(--ds-perigo-ponteiro);
+  --color-ds-texto-sobre-cor: var(--ds-texto-sobre-cor);
   --color-ds-sucesso-cor: var(--ds-sucesso-cor);
   --color-ds-sucesso-fundo: var(--ds-sucesso-fundo);
   --color-ds-sucesso-texto: var(--ds-sucesso-texto);

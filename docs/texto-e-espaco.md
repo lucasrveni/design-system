@@ -35,7 +35,7 @@ o [perfil](perfis.md).
 | Canto de cartão e diálogo | 12 px |
 | Selo | Totalmente arredondado |
 | Sombras | Três: cartão, menu e diálogo |
-| Camadas, de baixo para cima | Cabeçalho, diálogo, menu, aviso rápido |
+| Camadas, de baixo para cima | Cabeçalho, diálogo, menu e ajuda, aviso rápido |
 
 ## Larguras de tela
 

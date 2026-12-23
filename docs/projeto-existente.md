@@ -16,12 +16,31 @@ Se o sistema já tem variáveis de cor, aponte cada uma para o token:
 
 ```css
 :root {
-  --cor-principal: var(--ds-verde-botao);
-  --cor-do-texto: var(--ds-grafite);
+  --cor-principal: var(--ds-principal);
+  --cor-do-texto: var(--ds-texto);
 }
 ```
 
 Aqui a tela muda. Compare antes e depois nas páginas mais usadas.
+
+Se o seu sistema já usa a paleta da Prefeitura, os nomes antigos correspondem a estes:
+
+| Nome antigo | Token |
+|---|---|
+| `verde-mato-grosso` | `marca` |
+| `verde-botao` | `principal` |
+| `verde-texto` | `marca-texto` |
+| `verde-ativo` | `menu-ativo` |
+| `azul-institucional` | `link` |
+| `amarelo-ouro` | `destaque` |
+| `grafite` | `texto` |
+| `cinza-escuro` | `texto-secundario` |
+| `cinza-medio` | `texto-apoio` |
+| `cinza-fundo` | `fundo-suave` |
+| `cinza-claro` | `fundo` |
+| `branco` | `superficie` no fundo, `texto-sobre-cor` no texto |
+
+O nome agora diz para que a cor serve, porque no modo escuro o "branco" fica escuro.
 
 ## 3. Conserte o que impede alguém de usar
 
@@ -36,6 +55,11 @@ primeiro a tela lenta que mais gente usa.
 ## 5. Ajuste cada tela quando mexer nela
 
 Vai alterar uma tela? Aproveite e deixe no padrão. Tela que ninguém mexe pode esperar.
+
+Os [componentes React](react.md) convivem com os seus. Dá para trocar um botão por vez.
+
+O [modo escuro](modo-escuro.md) é o último passo. Ligue só quando todas as telas usarem os
+tokens.
 
 ## 6. Anote as exceções
 

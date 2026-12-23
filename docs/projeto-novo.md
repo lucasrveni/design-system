@@ -26,7 +26,7 @@ de novo.
 ```
 
 **Com Tailwind 4:** coloque também o `tailwind.css`, por último. Os tokens viram classes,
-como `bg-ds-verde-botao` e `min-h-ds-controle`.
+como `bg-ds-principal` e `min-h-ds-controle`.
 
 ```css
 @import 'tailwindcss';
@@ -39,9 +39,12 @@ como `bg-ds-verde-botao` e `min-h-ds-controle`.
 Se as fontes não aparecerem, sua ferramenta não copiou os arquivos delas (acontece com o
 comando avulso do Tailwind). Copie `tokens/fontes` para junto do CSS final.
 
-## 2. Escolha o perfil
+## 2. Escolha o perfil e o tema
 
-Tela para o cidadão ou para a equipe? Veja em [Perfis](perfis.md).
+- Tela para o cidadão ou para a equipe? Veja em [Perfis](perfis.md).
+- Vai ter [modo escuro](modo-escuro.md)? Em projeto novo é fácil: já nasce pronto.
+
+Se o projeto usa React, veja também os [componentes](react.md).
 
 ## 3. Copie os modelos
 
@@ -53,6 +56,6 @@ Dois documentos curtos, que ficam no repositório do seu sistema:
 ## 4. Antes de publicar
 
 - [ ] Nenhuma cor ou tamanho solto no código, só tokens
-- [ ] [Lista de acessibilidade](acessibilidade.md) conferida
+- [ ] [Lista de acessibilidade](acessibilidade.md) conferida, nos dois temas se houver modo escuro
 - [ ] Metas de desempenho medidas
 - [ ] Alguém de fora da equipe conseguiu usar

@@ -7,6 +7,10 @@ próprio deste sistema.
 
 [Público, interno ou os dois. Diga quais áreas usam cada um.]
 
+## Tema
+
+[Só claro, ou claro e escuro.]
+
 ## Selos
 
 | Situação | Tipo | Ícone (Lucide) |

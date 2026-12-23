@@ -2,29 +2,88 @@
  * Tokens do design system. Só variáveis: importar este arquivo não muda nenhuma
  * tela. O prefixo --ds- evita choque com as variáveis que o sistema já tem.
  *
- * O perfil (público ou interno) se escolhe com o atributo data-perfil.
- * Sem o atributo, vale o público. Ver docs/perfis.md.
+ * data-tema="claro | escuro | auto"    sem o atributo, vale o claro
+ * data-perfil="publico | interno"      sem o atributo, vale o público
+ *
+ * Ver docs/modo-escuro.md e docs/perfis.md.
  */
 
-:root {
-  /* Marca */
-  --ds-verde-mato-grosso: #00a859;
-  --ds-verde-botao: #008848;
-  --ds-verde-texto: #007e43;
-  --ds-verde-ativo: #006b39;
-  --ds-azul-institucional: #0f3b66;
-  --ds-amarelo-ouro: #f59e0b;
+/* ---------- O que não muda ---------- */
 
-  /* Texto, linhas e fundos */
-  --ds-grafite: #1e293b;
-  --ds-cinza-escuro: #475569;
-  --ds-cinza-medio: #64748b;
+:root {
+  /* Fontes */
+  --ds-fonte-texto: 'Inter', system-ui, sans-serif;
+  --ds-fonte-titulo: 'Montserrat', 'Inter', system-ui, sans-serif;
+  --ds-fonte-codigo: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+  /* Tamanhos de texto, em rem para respeitar o ajuste da pessoa no navegador */
+  --ds-texto-12: 0.75rem;
+  --ds-texto-14: 0.875rem;
+  --ds-texto-16: 1rem;
+  --ds-texto-18: 1.125rem;
+  --ds-texto-20: 1.25rem;
+  --ds-texto-24: 1.5rem;
+  --ds-texto-30: 1.875rem;
+  --ds-texto-36: 2.25rem;
+  --ds-linha-texto: 1.5;
+  --ds-linha-titulo: 1.25;
+
+  /* Espaços */
+  --ds-espaco-4: 4px;
+  --ds-espaco-8: 8px;
+  --ds-espaco-12: 12px;
+  --ds-espaco-16: 16px;
+  --ds-espaco-24: 24px;
+  --ds-espaco-32: 32px;
+  --ds-espaco-48: 48px;
+  --ds-espaco-64: 64px;
+
+  /* Cantos */
+  --ds-canto-campo: 6px;
+  --ds-canto-cartao: 12px;
+  --ds-canto-selo: 999px;
+
+  /* Camadas */
+  --ds-camada-cabecalho: 100;
+  --ds-camada-dialogo: 200;
+  --ds-camada-menu: 300;
+  --ds-camada-aviso-rapido: 400;
+
+  /* Movimento e foco */
+  --ds-duracao: 200ms;
+  --ds-foco-distancia: 2px;
+}
+
+/* ---------- Tema claro ---------- */
+
+:root,
+[data-tema='claro'],
+[data-tema='auto'] {
+  /* Fundos */
+  --ds-fundo: #f8fafc;
+  --ds-fundo-suave: #f1f5f9;
+  --ds-superficie: #ffffff;
+  --ds-sobreposicao: rgb(15 23 42 / 0.55);
+
+  /* Texto e linhas */
+  --ds-texto: #1e293b;
+  --ds-texto-secundario: #475569;
+  --ds-texto-apoio: #64748b;
+  --ds-link: #0f3b66;
   --ds-borda-campo: #7c8ba1;
   --ds-borda: #e2e8f0;
-  --ds-cinza-fundo: #f1f5f9;
-  --ds-cinza-claro: #f8fafc;
-  --ds-branco: #ffffff;
-  --ds-sobreposicao: rgb(15 23 42 / 0.55);
+  --ds-foco: 3px solid #0f3b66;
+
+  /* Marca e ações */
+  --ds-marca: #00a859;
+  --ds-marca-texto: #007e43;
+  --ds-destaque: #f59e0b;
+  --ds-menu-ativo: #006b39;
+  --ds-principal: #008848;
+  --ds-principal-ponteiro: #007e43;
+  --ds-perigo: #ca2323;
+  --ds-perigo-ponteiro: #a81c1c;
+  --ds-texto-sobre-cor: #ffffff;
 
   /* Situações: cor (faixa e borda), fundo e texto (texto e ícone) */
   --ds-sucesso-cor: #00a859;
@@ -54,52 +113,151 @@
   --ds-serie-5: #7c3aed;
   --ds-serie-6: #2e9e3a;
 
-  /* Fontes */
-  --ds-fonte-texto: 'Inter', system-ui, sans-serif;
-  --ds-fonte-titulo: 'Montserrat', 'Inter', system-ui, sans-serif;
-  --ds-fonte-codigo: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
-
-  /* Tamanhos de texto, em rem para respeitar o ajuste da pessoa no navegador */
-  --ds-texto-12: 0.75rem;
-  --ds-texto-14: 0.875rem;
-  --ds-texto-16: 1rem;
-  --ds-texto-18: 1.125rem;
-  --ds-texto-20: 1.25rem;
-  --ds-texto-24: 1.5rem;
-  --ds-texto-30: 1.875rem;
-  --ds-texto-36: 2.25rem;
-  --ds-linha-texto: 1.5;
-  --ds-linha-titulo: 1.25;
-
-  /* Espaços */
-  --ds-espaco-4: 4px;
-  --ds-espaco-8: 8px;
-  --ds-espaco-12: 12px;
-  --ds-espaco-16: 16px;
-  --ds-espaco-24: 24px;
-  --ds-espaco-32: 32px;
-  --ds-espaco-48: 48px;
-  --ds-espaco-64: 64px;
-
-  /* Cantos e sombras */
-  --ds-canto-campo: 6px;
-  --ds-canto-cartao: 12px;
-  --ds-canto-selo: 999px;
+  /* Sombras */
   --ds-sombra-cartao: 0 1px 2px rgb(15 23 42 / 0.06);
   --ds-sombra-menu: 0 8px 24px rgb(15 23 42 / 0.12);
   --ds-sombra-dialogo: 0 24px 64px rgb(15 59 102 / 0.32);
-
-  /* Camadas. Menu e card ficam acima do diálogo porque também abrem dentro dele. */
-  --ds-camada-cabecalho: 100;
-  --ds-camada-dialogo: 200;
-  --ds-camada-menu: 300;
-  --ds-camada-aviso-rapido: 400;
-
-  /* Movimento e foco */
-  --ds-duracao: 200ms;
-  --ds-foco: 3px solid var(--ds-azul-institucional);
-  --ds-foco-distancia: 2px;
 }
+
+[data-tema='claro'],
+[data-tema='auto'] {
+  color-scheme: light;
+}
+
+/* ---------- Tema escuro ---------- */
+/* Os dois blocos têm os mesmos valores, e um teste confere. No papel, vale o claro. */
+
+@media screen {
+  [data-tema='escuro'] {
+    color-scheme: dark;
+
+    /* Fundos */
+    --ds-fundo: #0f172a;
+    --ds-fundo-suave: #2a384d;
+    --ds-superficie: #1e293b;
+    --ds-sobreposicao: rgb(0 0 0 / 0.65);
+
+    /* Texto e linhas */
+    --ds-texto: #f1f5f9;
+    --ds-texto-secundario: #cbd5e1;
+    --ds-texto-apoio: #a3b1c4;
+    --ds-link: #93c5fd;
+    --ds-borda-campo: #8b9bb1;
+    --ds-borda: #3d4c63;
+    --ds-foco: 3px solid #93c5fd;
+
+    /* Marca e ações */
+    --ds-marca: #00a859;
+    --ds-marca-texto: #4ade97;
+    --ds-destaque: #f59e0b;
+    --ds-menu-ativo: #a7f3d0;
+    --ds-principal: #008848;
+    --ds-principal-ponteiro: #007e43;
+    --ds-perigo: #ca2323;
+    --ds-perigo-ponteiro: #a81c1c;
+    --ds-texto-sobre-cor: #ffffff;
+
+    /* Situações: cor (faixa e borda), fundo e texto (texto e ícone) */
+    --ds-sucesso-cor: #22c37a;
+    --ds-sucesso-fundo: #12372a;
+    --ds-sucesso-texto: #7ee2b0;
+    --ds-informacao-cor: #93c5fd;
+    --ds-informacao-fundo: #17365a;
+    --ds-informacao-texto: #b3d9ff;
+    --ds-aviso-cor: #f59e0b;
+    --ds-aviso-fundo: #42310f;
+    --ds-aviso-texto: #fcd34d;
+    --ds-grave-cor: #f97316;
+    --ds-grave-fundo: #4a2412;
+    --ds-grave-texto: #fdba74;
+    --ds-erro-cor: #f87171;
+    --ds-erro-fundo: #4c1d1f;
+    --ds-erro-texto: #fca5a5;
+    --ds-neutro-cor: #94a3b8;
+    --ds-neutro-fundo: #334155;
+    --ds-neutro-texto: #cbd5e1;
+
+    /* Séries de gráfico, nesta ordem */
+    --ds-serie-1: #5fa8e8;
+    --ds-serie-2: #ee5fa0;
+    --ds-serie-3: #d9a526;
+    --ds-serie-4: #2ec4d1;
+    --ds-serie-5: #a97dff;
+    --ds-serie-6: #62cf6c;
+
+    /* Sombras */
+    --ds-sombra-cartao: 0 1px 2px rgb(0 0 0 / 0.4);
+    --ds-sombra-menu: 0 8px 24px rgb(0 0 0 / 0.5);
+    --ds-sombra-dialogo: 0 24px 64px rgb(0 0 0 / 0.6);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  [data-tema='auto'] {
+    color-scheme: dark;
+
+    /* Fundos */
+    --ds-fundo: #0f172a;
+    --ds-fundo-suave: #2a384d;
+    --ds-superficie: #1e293b;
+    --ds-sobreposicao: rgb(0 0 0 / 0.65);
+
+    /* Texto e linhas */
+    --ds-texto: #f1f5f9;
+    --ds-texto-secundario: #cbd5e1;
+    --ds-texto-apoio: #a3b1c4;
+    --ds-link: #93c5fd;
+    --ds-borda-campo: #8b9bb1;
+    --ds-borda: #3d4c63;
+    --ds-foco: 3px solid #93c5fd;
+
+    /* Marca e ações */
+    --ds-marca: #00a859;
+    --ds-marca-texto: #4ade97;
+    --ds-destaque: #f59e0b;
+    --ds-menu-ativo: #a7f3d0;
+    --ds-principal: #008848;
+    --ds-principal-ponteiro: #007e43;
+    --ds-perigo: #ca2323;
+    --ds-perigo-ponteiro: #a81c1c;
+    --ds-texto-sobre-cor: #ffffff;
+
+    /* Situações: cor (faixa e borda), fundo e texto (texto e ícone) */
+    --ds-sucesso-cor: #22c37a;
+    --ds-sucesso-fundo: #12372a;
+    --ds-sucesso-texto: #7ee2b0;
+    --ds-informacao-cor: #93c5fd;
+    --ds-informacao-fundo: #17365a;
+    --ds-informacao-texto: #b3d9ff;
+    --ds-aviso-cor: #f59e0b;
+    --ds-aviso-fundo: #42310f;
+    --ds-aviso-texto: #fcd34d;
+    --ds-grave-cor: #f97316;
+    --ds-grave-fundo: #4a2412;
+    --ds-grave-texto: #fdba74;
+    --ds-erro-cor: #f87171;
+    --ds-erro-fundo: #4c1d1f;
+    --ds-erro-texto: #fca5a5;
+    --ds-neutro-cor: #94a3b8;
+    --ds-neutro-fundo: #334155;
+    --ds-neutro-texto: #cbd5e1;
+
+    /* Séries de gráfico, nesta ordem */
+    --ds-serie-1: #5fa8e8;
+    --ds-serie-2: #ee5fa0;
+    --ds-serie-3: #d9a526;
+    --ds-serie-4: #2ec4d1;
+    --ds-serie-5: #a97dff;
+    --ds-serie-6: #62cf6c;
+
+    /* Sombras */
+    --ds-sombra-cartao: 0 1px 2px rgb(0 0 0 / 0.4);
+    --ds-sombra-menu: 0 8px 24px rgb(0 0 0 / 0.5);
+    --ds-sombra-dialogo: 0 24px 64px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* ---------- Perfis ---------- */
 
 /* Público: telas para o cidadão, pensadas primeiro para o celular. */
 :root,

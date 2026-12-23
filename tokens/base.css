@@ -4,8 +4,8 @@
  */
 body {
   margin: 0;
-  background: var(--ds-cinza-claro);
-  color: var(--ds-grafite);
+  background: var(--ds-fundo);
+  color: var(--ds-texto);
   font-family: var(--ds-fonte-texto);
   font-size: var(--ds-texto-16);
   line-height: var(--ds-linha-texto);
@@ -23,7 +23,7 @@ h1 {
 }
 
 a {
-  color: var(--ds-azul-institucional);
+  color: var(--ds-link);
 }
 
 :focus-visible {

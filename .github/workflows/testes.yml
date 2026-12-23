@@ -13,4 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - run: npm ci && npm ci --prefix testes/react18
+      - name: A pasta dist está em dia
+        run: npm run gerar && git add -A dist && git diff --cached --exit-code --stat
+      - run: npm run tipos
+      - run: npx playwright install --with-deps chromium --only-shell
       - run: npm test

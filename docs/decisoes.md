@@ -20,12 +20,21 @@ foi preciso escolher.
 As medidas de cada perfil partiram das que os sistemas usam, com ajustes para os dois
 ficarem claramente diferentes. Elas ainda precisam ser testadas em telas reais.
 
+## O que veio depois
+
+| Assunto | Escolha | Por quê |
+|---|---|---|
+| Nome das cores | Pelo uso: `texto`, `superficie` | No modo escuro, um "branco" escuro confunde |
+| Modo escuro | Só liga se o sistema pedir | Em tela que ainda tem cor solta, o texto pode sumir |
+| Dependências dos componentes | Nenhuma, além do React | Menos coisa para atualizar, e entra em qualquer projeto |
+| Diálogo e ajuda | Recursos do próprio navegador | Já cuidam do foco e do Esc |
+| Pasta `dist` no repositório | Vai junto no commit | Quem instala não precisa gerar nada |
+
 ## O que falta
 
 - Testar em um sistema que já existe, antes da versão 1.0
-- Componentes React, para qualquer projeto que use React, sem exigir Next.js nem Tailwind
+- Componentes de menu lateral, campo com máscara, data, envio de arquivo e gráfico
+- Testar com leitor de tela de verdade, e no Firefox e no Safari
 - Tokens em formato para gerar PDF
 - Modelo de teste de carga
 - Limite de peso para as páginas públicas
-
-Modo escuro ficou de fora: nenhum dos três sistemas usa.
