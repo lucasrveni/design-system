@@ -4,11 +4,12 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 import { chromium } from 'playwright';
 
 import { montar } from '../exemplos/montar.mjs';
+import { servirPasta } from './servidor.mjs';
 
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const temporaria = mkdtempSync(join(tmpdir(), 'ds-'));
@@ -18,20 +19,20 @@ export function testarComponentes(versao, react) {
   const modulos = fileURLToPath(new URL(react, import.meta.url));
   describe(`componentes no React ${versao}`, { concurrency: 4 }, () => {
     let navegador;
-    let endereco;
+    let servidor;
 
     before(async () => {
-      const arquivo = join(temporaria, `react-${versao}.html`);
-      await montar(arquivo, modulos);
-      assert.ok(readFileSync(arquivo, 'utf8').includes(`"${versao}.`), `o pacote não é do React ${versao}`);
-      endereco = pathToFileURL(arquivo).href;
+      const pasta = join(temporaria, `react-${versao}`);
+      await montar(pasta, { react: modulos, teste: true });
+      assert.ok(readFileSync(join(pasta, 'site.js'), 'utf8').includes(`"${versao}.`), `o pacote não é do React ${versao}`);
+      servidor = await servirPasta(pasta);
       navegador = await chromium.launch();
     });
 
-    after(() => navegador?.close());
+    after(() => Promise.all([navegador?.close(), servidor?.fechar()]));
 
-    /** Abre a página, roda o passo e reprova se o React ou o navegador reclamarem de algo. */
-    function cenario(nome, passo, opcoes = {}) {
+    /** Abre a página do site de exemplos, roda o passo e reprova se o React ou o navegador reclamarem de algo. */
+    function cenario(nome, rota, passo, opcoes = {}) {
       test(nome, async () => {
         const contexto = await navegador.newContext({ viewport: { width: 1280, height: 900 }, ...opcoes });
         try {
@@ -40,7 +41,7 @@ export function testarComponentes(versao, react) {
           const queixas = [];
           pagina.on('console', (m) => ['error', 'warning'].includes(m.type()) && queixas.push(m.text()));
           pagina.on('pageerror', (erro) => queixas.push(erro.message));
-          await pagina.goto(endereco);
+          await pagina.goto(`${servidor.endereco}/#/${rota}`);
           const botao = (name) => pagina.getByRole('button', { name, exact: true });
           await passo({ pagina, botao, foco: () => pagina.evaluate(() => document.activeElement.textContent || document.activeElement.id) });
           assert.deepEqual(queixas, []);
@@ -59,32 +60,158 @@ export function testarComponentes(versao, react) {
       assert.deepEqual(problemas, [], onde);
     }
 
+    const PAGINAS = ['', 'botoes', 'formulario', 'campos', 'janelas', 'avisos', 'tabela', 'graficos'];
+    const CELULAR = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+
     for (const tema of ['claro', 'escuro']) {
-      for (const perfil of ['publico', 'interno']) {
-        cenario(`acessibilidade, tema ${tema}, perfil ${perfil}`, async ({ pagina, botao }) => {
+      for (const rota of PAGINAS) {
+        cenario(`acessibilidade no tema ${tema}: ${rota || 'início'}`, rota, async ({ pagina, botao }) => {
           await pagina.getByLabel('Aparência').selectOption(tema);
-          await pagina.getByLabel('Perfil').selectOption(perfil);
-          await botao('Enviar pedido').last().click();
+          // Um perfil em cada tema: o que muda entre eles é só medida.
+          await pagina.getByLabel('Perfil').selectOption(tema === 'claro' ? 'publico' : 'interno');
+          if (rota === 'formulario') await botao('Enviar pedido').click();
+          if (rota === 'graficos') await pagina.getByText('Ver em tabela').first().click();
           await semProblemas(pagina, 'página');
-          await botao('Trocar o nome').click();
-          await semProblemas(pagina, 'diálogo');
+          if (rota === 'janelas') {
+            await botao('Trocar o nome').click();
+            await semProblemas(pagina, 'diálogo');
+          }
         });
       }
     }
 
-    cenario('no celular, a página não rola de lado e o toque tem 44 px', async ({ pagina }) => {
+    cenario('no celular, nenhuma página rola de lado e o toque tem 44 px', '', async ({ pagina }) => {
       await pagina.getByLabel('Perfil').selectOption('interno');
-      assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth), 390);
-      const baixos = await pagina.evaluate(() =>
-        [...document.querySelectorAll('button, select, input:not([type]), .ds-opcao')]
-          .filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 44)
-          .map((e) => e.outerHTML),
-      );
-      assert.deepEqual(baixos, []);
-    }, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      for (const rota of PAGINAS) {
+        await pagina.evaluate((r) => (location.hash = `#/${r}`), rota);
+        await pagina.waitForTimeout(100);
+        assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth), 390, rota);
+        const baixos = await pagina.evaluate(() =>
+          [...document.querySelectorAll('button, select, summary, .ds-entrada, .ds-opcao, .ds-menu-item')]
+            .filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 44)
+            .map((e) => e.outerHTML),
+        );
+        assert.deepEqual(baixos, [], rota);
+      }
+    }, CELULAR);
 
-    cenario('o resumo de erros recebe o foco e leva ao campo', async ({ pagina, botao, foco }) => {
-      await botao('Enviar pedido').last().click();
+    cenario('o menu destaca a página, e a tecla Tab começa pelo atalho para o conteúdo', 'tabela', async ({ pagina, foco }) => {
+      const menu = pagina.getByRole('navigation', { name: 'Menu principal' });
+      assert.equal(await menu.locator('[aria-current=page]').textContent(), 'Tabela');
+      await pagina.keyboard.press('Tab');
+      assert.equal(await foco(), 'Pular para o conteúdo');
+      await pagina.keyboard.press('Enter');
+      assert.equal(await pagina.evaluate(() => document.activeElement.id), 'conteudo');
+      await menu.getByRole('link', { name: 'Gráficos' }).click();
+      assert.equal(await menu.locator('[aria-current=page]').textContent(), 'Gráficos');
+    });
+
+    cenario('no celular, o menu é uma gaveta', 'tabela', async ({ pagina, botao }) => {
+      const gaveta = pagina.getByRole('dialog', { name: 'Design system' });
+      await botao('Abrir o menu').tap();
+      await gaveta.waitFor();
+      await semProblemas(pagina, 'gaveta');
+      await pagina.keyboard.press('Escape');
+      await gaveta.waitFor({ state: 'hidden' });
+      assert.ok(await botao('Abrir o menu').evaluate((e) => e === document.activeElement), 'o foco volta');
+      await botao('Abrir o menu').tap();
+      await gaveta.getByRole('link', { name: 'Gráficos' }).tap();
+      await gaveta.waitFor({ state: 'hidden' });
+      await pagina.getByRole('heading', { level: 1, name: 'Gráficos' }).waitFor();
+    }, CELULAR);
+
+    cenario('a máscara pontua, guarda sem pontuação e não perde o cursor', 'campos', async ({ pagina }) => {
+      const cpf = pagina.getByLabel('CPF');
+      const cursor = () => cpf.evaluate((e) => e.selectionStart);
+      const ir = (posicao) => cpf.evaluate((e, p) => e.setSelectionRange(p, p), posicao);
+      await cpf.pressSequentially('5299a8224725');
+      assert.equal(await cpf.inputValue(), '529.982.247-25');
+      await pagina.getByText('Vai para o banco: 52998224725').waitFor();
+
+      await cpf.press('9');
+      assert.equal(await cpf.inputValue(), '529.982.247-25', 'campo cheio ignora a tecla');
+
+      // Com o cursor depois do ponto, apagar tira o número antes dele: o 9.
+      await ir(4);
+      await cpf.press('Backspace');
+      assert.equal(await cpf.inputValue(), '529.822.472-5');
+      assert.equal(await cursor(), 2);
+      await cpf.press('9');
+      assert.equal(await cpf.inputValue(), '529.982.247-25');
+      assert.equal(await cursor(), 3);
+
+      await cpf.fill('');
+      await cpf.fill('111.111.111-11');
+      await pagina.getByText('Este CPF não confere').waitFor();
+    });
+
+    cenario('CNPJ com letras e telefone colado com +55', 'campos', async ({ pagina }) => {
+      const cnpj = pagina.getByLabel('CNPJ');
+      await cnpj.pressSequentially('12abc34501de35');
+      assert.equal(await cnpj.inputValue(), '12.ABC.345/01DE-35');
+      assert.equal(await pagina.getByText('Este CNPJ não confere').count(), 0);
+      const telefone = pagina.getByLabel('Telefone');
+      await telefone.fill('+55 (11) 90000-0000');
+      assert.equal(await telefone.inputValue(), '(11) 90000-0000');
+      await telefone.fill('1130000000');
+      assert.equal(await telefone.inputValue(), '(11) 3000-0000');
+    });
+
+    cenario('a data aceita digitar e escolher no calendário', 'campos', async ({ pagina, botao }) => {
+      const data = pagina.getByRole('textbox', { name: 'Data de nascimento' });
+      await data.pressSequentially('10032027');
+      assert.equal(await data.inputValue(), '10/03/2027');
+      await pagina.getByText('Vai para o banco: 2027-03-10').waitFor();
+      await data.fill('31/02/2027');
+      await pagina.getByText('Esta data não existe').waitFor();
+      await pagina.evaluate(() => {
+        HTMLInputElement.prototype.showPicker = function () {
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(this, '2027-12-25');
+          this.dispatchEvent(new Event('input', { bubbles: true }));
+        };
+      });
+      await botao('Abrir calendário').click();
+      assert.equal(await data.inputValue(), '25/12/2027');
+      assert.equal(await pagina.getByText('Esta data não existe').count(), 0);
+    });
+
+    cenario('o envio recusa o que não serve e deixa tirar', 'campos', async ({ pagina, botao, foco }) => {
+      const campo = pagina.getByLabel('Documentos');
+      const arquivo = (name, tamanho) => ({ name, mimeType: 'application/octet-stream', buffer: Buffer.alloc(tamanho) });
+      await campo.setInputFiles([arquivo('foto.bmp', 10), arquivo('grande.pdf', 11 * 1024 * 1024), arquivo('rg.pdf', 2048)]);
+      const recusas = pagina.getByRole('alert');
+      await recusas.getByText('"foto.bmp" não é de um tipo aceito.').waitFor();
+      await recusas.getByText('"grande.pdf" tem 11 MB. O limite é 10 MB.').waitFor();
+      await campo.setInputFiles([arquivo('casa.jpg', 3 * 1024 * 1024)]);
+      await pagina.getByText('2 arquivos escolhidos').waitFor();
+      assert.equal(await recusas.textContent(), '');
+      await botao('Tirar rg.pdf').click();
+      await pagina.getByText('1 arquivo escolhido', { exact: true }).waitFor();
+      assert.ok(await campo.evaluate((e) => e === document.activeElement), 'o foco vai para o campo');
+      await botao('Enviar documentos').click();
+      await pagina.getByRole('progressbar', { name: 'Envio' }).waitFor();
+      await pagina.getByText('Enviando. Não feche esta página.').waitFor();
+      await pagina.getByText('casa.jpg').waitFor({ state: 'detached' });
+    });
+
+    cenario('o gráfico mostra os números por teclado, por ponteiro e em tabela', 'graficos', async ({ pagina }) => {
+      const grafico = pagina.getByRole('figure', { name: /Pedidos recebidos/ });
+      const area = grafico.getByRole('group', { name: /Use as setas/ });
+      const detalhe = grafico.locator('.ds-grafico-detalhe');
+      await area.focus();
+      await pagina.keyboard.press('End');
+      assert.match(await detalhe.textContent(), /^dez \(previsão\)Alvará: 220Certidão: 124Licença: 65$/);
+      await pagina.keyboard.press('Escape');
+      assert.equal(await detalhe.count(), 0);
+      const { x, y } = await area.boundingBox();
+      await pagina.mouse.move(x + 40, y + 100);
+      assert.match(await detalhe.textContent(), /^janAlvará: 120/);
+      await grafico.getByText('Ver em tabela').click();
+      await grafico.getByRole('row', { name: 'abr 149 98 Sem dado' }).waitFor();
+    });
+
+    cenario('o resumo de erros recebe o foco e leva ao campo', 'formulario', async ({ pagina, botao, foco }) => {
+      await botao('Enviar pedido').click();
       assert.match(await foco(), /Falta corrigir 4 campos/);
       await pagina.getByRole('link', { name: /O CPF tem 11/ }).click();
       assert.equal(await foco(), 'cpf');
@@ -93,18 +220,18 @@ export function testarComponentes(versao, react) {
       assert.equal(await cpf.getAttribute('aria-describedby'), 'cpf-ajuda cpf-erro');
     });
 
-    cenario('formulário certo mostra o aviso rápido, que some sozinho', async ({ pagina, botao }) => {
+    cenario('formulário certo mostra o aviso rápido, que some sozinho', 'formulario', async ({ pagina, botao }) => {
       await pagina.getByRole('textbox', { name: 'CPF' }).fill('000.000.000-00');
       await pagina.getByRole('combobox', { name: 'Serviço' }).selectOption('Alvará');
       await pagina.getByLabel('Por e-mail').check();
       await pagina.getByLabel(/Li e aceito/).check();
-      await botao('Enviar pedido').last().click();
+      await botao('Enviar pedido').click();
       const aviso = pagina.getByText('Pedido enviado');
       await aviso.waitFor();
       await aviso.waitFor({ state: 'detached', timeout: 8000 });
     });
 
-    cenario('o diálogo cuida do foco, do Esc e do clique fora', async ({ pagina, botao }) => {
+    cenario('o diálogo cuida do foco, do Esc e do clique fora', 'janelas', async ({ pagina, botao }) => {
       const dialogo = pagina.getByRole('dialog', { name: 'Trocar o nome' });
       const origem = botao('Trocar o nome');
       const focado = (alvo) => alvo.evaluate((e) => e === document.activeElement);
@@ -126,7 +253,7 @@ export function testarComponentes(versao, react) {
       await dialogo.waitFor({ state: 'hidden' });
     });
 
-    cenario('a ajuda abre dentro do diálogo, e o Esc fecha só ela', async ({ pagina, botao }) => {
+    cenario('a ajuda abre dentro do diálogo, e o Esc fecha só ela', 'janelas', async ({ pagina, botao }) => {
       await botao('Trocar o nome').click();
       await botao('O que é nome').press('Enter');
       const texto = pagina.getByText('Como a lista aparece para todos.');
@@ -136,7 +263,7 @@ export function testarComponentes(versao, react) {
       assert.ok(await pagina.getByRole('dialog', { name: 'Trocar o nome' }).isVisible());
     });
 
-    cenario('a ajuda abre perto do botão', async ({ pagina, botao }) => {
+    cenario('a ajuda abre perto do botão', 'formulario', async ({ pagina, botao }) => {
       await botao('O que é serviço').click();
       const cartao = pagina.getByRole('dialog', { name: 'O que é serviço' });
       const origem = await botao('O que é serviço').boundingBox();
@@ -148,7 +275,7 @@ export function testarComponentes(versao, react) {
       await cartao.waitFor({ state: 'hidden' });
     });
 
-    cenario('sem a API de popover, a ajuda abre e fecha pelos botões', async ({ pagina, botao }) => {
+    cenario('sem a API de popover, a ajuda abre e fecha pelos botões', 'formulario', async ({ pagina, botao }) => {
       await pagina.addInitScript(() => {
         delete HTMLElement.prototype.showPopover;
         delete HTMLElement.prototype.hidePopover;
@@ -162,7 +289,7 @@ export function testarComponentes(versao, react) {
       await cartao.waitFor({ state: 'hidden' });
     });
 
-    cenario('a confirmação começa no botão seguro e não fecha com clique fora', async ({ pagina, botao, foco }) => {
+    cenario('a confirmação começa no botão seguro e não fecha com clique fora', 'janelas', async ({ pagina, botao, foco }) => {
       await botao('Publicar lista').click();
       const dialogo = pagina.getByRole('alertdialog', { name: 'Publicar esta lista?' });
       assert.equal(await foco(), 'Voltar');
@@ -176,7 +303,7 @@ export function testarComponentes(versao, react) {
       await pagina.getByText('Lista publicada').waitFor();
     });
 
-    cenario('a confirmação que falha mostra o erro e continua aberta', async ({ pagina, botao }) => {
+    cenario('a confirmação que falha mostra o erro e continua aberta', 'janelas', async ({ pagina, botao }) => {
       await botao('Excluir pedido').click();
       const dialogo = pagina.getByRole('alertdialog', { name: 'Excluir este pedido?' });
       await dialogo.getByRole('button', { name: 'Excluir pedido' }).click();
@@ -185,7 +312,7 @@ export function testarComponentes(versao, react) {
       await dialogo.waitFor({ state: 'hidden' });
     });
 
-    cenario('a paginação anda e respeita o começo e o fim', async ({ pagina, botao }) => {
+    cenario('a paginação anda e respeita o começo e o fim', 'tabela', async ({ pagina, botao }) => {
       const faixa = () => pagina.getByRole('navigation', { name: 'Páginas de pedidos' }).getByRole('status').textContent();
       assert.equal(await faixa(), '1–25 de 60 pedidos');
       assert.ok(await botao('Anterior').isDisabled());
@@ -197,7 +324,7 @@ export function testarComponentes(versao, react) {
       assert.equal(await faixa(), '1–60 de 60 pedidos');
     });
 
-    cenario('o tema escolhido continua depois de recarregar, e o papel sai claro', async ({ pagina }) => {
+    cenario('o tema escolhido continua depois de recarregar, e o papel sai claro', '', async ({ pagina }) => {
       const fundo = () => pagina.evaluate(() => getComputedStyle(document.body).backgroundColor);
       assert.equal(await fundo(), 'rgb(248, 250, 252)');
       await pagina.getByLabel('Aparência').selectOption('escuro');
@@ -209,7 +336,7 @@ export function testarComponentes(versao, react) {
       assert.equal(await fundo(), 'rgb(248, 250, 252)');
     });
 
-    cenario('o tema automático segue o aparelho', async ({ pagina }) => {
+    cenario('o tema automático segue o aparelho', '', async ({ pagina }) => {
       const fundo = () => pagina.evaluate(() => getComputedStyle(document.body).backgroundColor);
       assert.equal(await fundo(), 'rgb(248, 250, 252)', 'sem escolha, continua claro');
       await pagina.getByLabel('Aparência').selectOption('auto');

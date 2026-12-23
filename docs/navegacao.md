@@ -20,6 +20,8 @@ A pessoa precisa saber onde está, para onde pode ir e como voltar.
 - Ordene pelo caminho do trabalho, do primeiro passo ao último.
 - Se um registro tem várias páginas, o menu mostra o nome dele e a volta para a lista.
 
+Em React, o `EstruturaInterna` já faz tudo isso. Veja em [React](react.md#receitas).
+
 ## Toda página
 
 - Tem um título e um endereço próprio. Dá para recarregar, voltar e mandar o link.

@@ -106,7 +106,7 @@ test('todo token citado nos arquivos existe', () => {
     }
   }
   for (const arquivo of arquivos) {
-    for (const [, token] of ler(arquivo).matchAll(/var\((--ds-[a-z0-9-]+)/g)) {
+    for (const [, token] of ler(arquivo).matchAll(/var\((--ds-[a-z0-9-]*[a-z0-9])(?![a-z0-9-])/g)) {
       if (token.startsWith('--ds-tom-')) continue; // Só existe dentro do componentes.css.
       assert.ok(definidos.has(token), `${arquivo} cita ${token}, que não existe`);
     }

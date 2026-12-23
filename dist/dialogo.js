@@ -9,7 +9,7 @@ const PRIMEIRO_CAMPO = ['input:not([type=hidden])', 'select', 'textarea'].map((c
  * Usa o <dialog> do navegador, que já prende o foco, trava o resto da página e devolve o
  * foco ao botão de origem. Como ele fica no mesmo lugar do HTML, herda o perfil e o tema.
  */
-function Janela({ aberto, aoFechar, titulo, descricao, children, acoes, className, confirmacao = false, travada = false, }) {
+export function Janela({ aberto, aoFechar, titulo, descricao, children, acoes, className, confirmacao = false, travada = false, }) {
     const janela = useRef(null);
     const apertouFora = useRef(false);
     const id = useId();

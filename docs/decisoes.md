@@ -28,13 +28,13 @@ ficarem claramente diferentes. Elas ainda precisam ser testadas em telas reais.
 | Modo escuro | Só liga se o sistema pedir | Em tela que ainda tem cor solta, o texto pode sumir |
 | Dependências dos componentes | Nenhuma, além do React | Menos coisa para atualizar, e entra em qualquer projeto |
 | Diálogo e ajuda | Recursos do próprio navegador | Já cuidam do foco e do Esc |
+| Calendário do campo de data | O do aparelho | A pessoa já conhece, e funciona no celular |
+| Gráficos | Linhas e barras, desenhados aqui | Uma biblioteca de gráficos pesa mais que todo o resto |
+| Medição de carga | Um programa próprio, em Node | Não instala nada, e a configuração é um arquivo simples |
 | Pasta `dist` no repositório | Vai junto no commit | Quem instala não precisa gerar nada |
 
 ## O que falta
 
 - Testar em um sistema que já existe, antes da versão 1.0
-- Componentes de menu lateral, campo com máscara, data, envio de arquivo e gráfico
 - Testar com leitor de tela de verdade, e no Firefox e no Safari
 - Tokens em formato para gerar PDF
-- Modelo de teste de carga
-- Limite de peso para as páginas públicas

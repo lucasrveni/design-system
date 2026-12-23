@@ -10,7 +10,11 @@ Peça só o que vai usar. Cada campo a menos ajuda.
 - **Teclado certo no celular:** numérico para CPF, CEP e telefone.
 - **Deixe o navegador preencher** nome, e-mail e endereço.
 - **A máscara é só visual.** Grave CPF, CNPJ, CEP e telefone sem pontuação.
-- **Data** em `dd/mm/aaaa`. Prazo sempre com a hora e o fuso.
+- **CNPJ é texto, não número.** Desde julho de 2026, os novos podem ter letras.
+- **Data** em `dd/mm/aaaa`, digitada ou escolhida no calendário. Prazo sempre com a hora e o
+  fuso.
+- **Arquivo:** diga os tipos e o tamanho antes de a pessoa escolher. Se recusar, diga qual
+  arquivo e por quê. O servidor confere tudo de novo.
 
 ## Erros
 

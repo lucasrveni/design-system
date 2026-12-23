@@ -77,11 +77,11 @@ e um símbolo por série. Um mesmo dado mantém a mesma cor em todas as telas.
 
 | Token | Claro | Escuro | Onde usar |
 |---|---|---|---|
-| `serie-1` | `#1F6FB5` | `#5FA8E8` | 1ª série |
-| `serie-2` | `#C2256B` | `#EE5FA0` | 2ª série |
-| `serie-3` | `#C77700` | `#D9A526` | 3ª série |
-| `serie-4` | `#0E9AA7` | `#2EC4D1` | 4ª série |
-| `serie-5` | `#7C3AED` | `#A97DFF` | 5ª série |
-| `serie-6` | `#2E9E3A` | `#62CF6C` | 6ª série |
+| `serie-1` | `#1F6FB5` | `#59A1E0` | 1ª série |
+| `serie-2` | `#C2256B` | `#E85A9B` | 2ª série |
+| `serie-3` | `#C77700` | `#C5941A` | 3ª série |
+| `serie-4` | `#0E9AA7` | `#21B1BD` | 4ª série |
+| `serie-5` | `#7C3AED` | `#A67AFB` | 5ª série |
+| `serie-6` | `#2E9E3A` | `#53B65C` | 6ª série |
 
 Precisa de mais de seis séries? Agrupe as menores em "Outros".

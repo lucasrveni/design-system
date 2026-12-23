@@ -27,9 +27,16 @@ Em cartão não dá para comparar uma linha com a outra. Por isso os valores fic
 
 ## Gráficos
 
+| Quero mostrar | Use |
+|---|---|
+| Como mudou no tempo | Linhas |
+| Qual é maior | Barras deitadas, com o valor escrito |
+| Um número só | O número, bem grande. Não precisa de gráfico |
+
 - O título diz o que se vê, e a tabela com os mesmos dados fica por perto.
 - Um eixo de valores só. Duas medidas diferentes são dois gráficos.
 - Linha cheia para o que aconteceu, tracejada para o que é previsão.
 - Linha de limite leva o nome escrito nela.
+- Falta de dado interrompe a linha. Ela nunca cai a zero.
 
 As cores estão em [Cores](cores.md#gráficos).

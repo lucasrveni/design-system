@@ -1,8 +1,9 @@
-name: Testes
+name: Testes e site
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -21,3 +22,35 @@ jobs:
       - run: npm run tipos
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm test
+      - name: O GitHub Pages está ligado?
+        id: pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ligado=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
+          echo "ligado=$ligado" >> "$GITHUB_OUTPUT"
+          [ "$ligado" = true ] || echo "::notice::O site não foi publicado. Ligue em Settings, Pages, Source: GitHub Actions, e rode de novo."
+      - if: steps.pages.outputs.ligado == 'true'
+        run: npm run exemplo
+      - if: steps.pages.outputs.ligado == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: exemplos/saida
+    outputs:
+      publicar: ${{ steps.pages.outputs.ligado }}
+
+  site:
+    needs: testes
+    if: needs.testes.outputs.publicar == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    concurrency: site
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@v4

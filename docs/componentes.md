@@ -2,7 +2,8 @@
 
 O que usar em cada situação. Vale para qualquer tecnologia. Usa React? Eles já vêm
 [prontos](react.md). Não usa? Aproveite o estilo, como em
-[`exemplos/perfis.html`](../exemplos/perfis.html).
+[`exemplos/perfis.html`](../exemplos/perfis.html). Todos estão no
+[site de exemplos](https://lucasrveni.github.io/design-system/), com o código.
 
 ## Botões
 

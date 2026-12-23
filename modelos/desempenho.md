@@ -17,8 +17,10 @@ sistema. Se este repositório for público, não cite endereço nem nome de serv
 | O quê | Meta | Medido | Quando e onde |
 |---|---|---|---|
 | Listas da equipe | 300 ms em 95% dos pedidos | [ainda não medido] | |
-| Páginas públicas | 2 s no 4G | [ainda não medido] | |
+| Páginas públicas | 2 s no 4G e até 500 KB | [ainda não medido] | |
 | [a tarefa mais pesada] | [meta] | [ainda não medido] | |
+
+Medido com `npx ds-desempenho carga` e `npx ds-desempenho paginas`.
 
 ## Limites
 

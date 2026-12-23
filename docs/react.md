@@ -38,6 +38,9 @@ As classes começam com `ds-`, então não mexem nas telas que você já tem.
 |---|---|
 | `Botao` | Ações. Tem `variante`, `pequeno` e `carregando` |
 | `Campo` com `Entrada`, `Selecao` ou `AreaDeTexto` | Pedir uma informação |
+| `EntradaComMascara` | CPF, CNPJ, CEP e telefone |
+| `EntradaDeData` | Digitar a data ou escolher no calendário |
+| `EnvioDeArquivo` e `reduzirFoto` | Enviar documento ou foto |
 | `Marcacao` | Uma caixa de marcar |
 | `Opcoes` | Escolher uma entre poucas opções |
 | `ResumoDeErros` | A lista de erros no topo do formulário |
@@ -48,11 +51,15 @@ As classes começam com `ds-`, então não mexem nas telas que você já tem.
 | `AvisosRapidos` e `useAvisoRapido` | Dizer que deu certo |
 | `Selo` | A situação de um registro |
 | `Tabela` e `Paginacao` | Listas |
+| `GraficoDeLinhas` e `GraficoDeBarras` | Mostrar como mudou, ou qual é maior |
+| `EstruturaInterna` | Menu lateral e barra do topo |
 | `Cartao`, `Vazio` e `Carregando` | Organizar a página |
 | `Ajuda` | Explicar um termo difícil |
 | `SeletorDeTema` e `useTema` | Claro, escuro ou igual ao aparelho |
 
-Quando usar cada um está em [Componentes](componentes.md). O editor de código mostra as
+Veja todos funcionando, com o código, no
+[site de exemplos](https://lucasrveni.github.io/design-system/). Quando usar cada um está em
+[Componentes](componentes.md). O editor de código mostra as
 opções de todos, com explicação.
 
 ## Receitas
@@ -88,11 +95,60 @@ avisar('Documento enviado');
 <Link href="/pedidos/novo" className={classesDoBotao({ variante: 'principal' })}>Novo pedido</Link>
 ```
 
-**Campo de outra biblioteca**, como um com máscara:
+**CPF, CNPJ, CEP e telefone.** A tela mostra a pontuação, e `cpf` guarda só os números:
 
 ```tsx
-function Cpf(props) {
-  return <CampoComMascara {...useLigacoesDoCampo()} {...props} className="ds-entrada" />;
+<Campo rotulo="CPF" erro={erro}>
+  <EntradaComMascara mascara="cpf" valor={cpf} aoMudar={setCpf} />
+</Campo>
+```
+
+Para conferir no servidor: `cpfValido`, `cnpjValido` e `tirarMascara`.
+
+**Data.** O valor é sempre `2027-03-10`. Vem vazio se a data não existe, e o segundo
+parâmetro traz o que a pessoa digitou:
+
+```tsx
+<EntradaDeData valor={data} aoMudar={(nova, digitado) => { setData(nova); setDigitado(digitado); }} />
+```
+
+**Menu lateral.** Coloque em um arquivo com `'use client'`, em volta das páginas da equipe:
+
+```tsx
+<EstruturaInterna
+  sistema="Pedidos"
+  menu={[
+    { itens: [{ rotulo: 'Início', href: '/' }] },
+    { titulo: 'Cadastros', itens: [{ rotulo: 'Serviços', href: '/servicos' }] },
+  ]}
+  caminho={usePathname()}
+  link={Link}
+  conta={<Botao variante="texto" onClick={sair}>Sair</Botao>}
+>
+  {children}
+</EstruturaInterna>
+```
+
+**Gráfico de dinheiro**, com previsão a partir de outubro:
+
+```tsx
+<GraficoDeLinhas
+  titulo="Gasto por mês, em 2027"
+  categorias={meses}
+  nomeDasCategorias="Mês"
+  series={[{ nome: 'Gasto', valores: gastos }]}
+  previsaoDesde={9}
+  formato={{ style: 'currency', currency: 'BRL' }}
+/>
+```
+
+Use `null` onde falta dado.
+
+**Campo de outra biblioteca:**
+
+```tsx
+function Editor(props) {
+  return <EditorDeTexto {...useLigacoesDoCampo()} {...props} />;
 }
 ```
 

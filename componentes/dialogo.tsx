@@ -22,7 +22,7 @@ interface PropsJanela {
  * Usa o <dialog> do navegador, que já prende o foco, trava o resto da página e devolve o
  * foco ao botão de origem. Como ele fica no mesmo lugar do HTML, herda o perfil e o tema.
  */
-function Janela({
+export function Janela({
   aberto,
   aoFechar,
   titulo,

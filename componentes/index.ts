@@ -1,4 +1,5 @@
 export { Ajuda, type PropsAjuda } from './ajuda.js';
+export { EnvioDeArquivo, type PropsEnvioDeArquivo } from './arquivo.js';
 export { AvisosRapidos, useAvisoRapido } from './aviso-rapido.js';
 export { Botao, type PropsBotao } from './botao.js';
 export { classesDoBotao, type VarianteDoBotao } from './classes-do-botao.js';
@@ -9,6 +10,12 @@ export {
   type PropsDialogo,
   type PropsDialogoDeConfirmacao,
 } from './dialogo.js';
+export {
+  EstruturaInterna,
+  type GrupoDoMenu,
+  type ItemDoMenu,
+  type PropsEstruturaInterna,
+} from './estrutura.js';
 export {
   AreaDeTexto,
   Campo,
@@ -23,6 +30,16 @@ export {
   type PropsOpcoes,
   type PropsResumoDeErros,
 } from './formulario.js';
+export {
+  GraficoDeBarras,
+  GraficoDeLinhas,
+  type PropsGraficoDeBarras,
+  type PropsGraficoDeLinhas,
+  type SerieDoGrafico,
+} from './grafico.js';
+export { EntradaComMascara, EntradaDeData, type PropsEntradaComMascara, type PropsEntradaDeData } from './mascarado.js';
+export { aplicarMascara, cnpjValido, cpfValido, tirarMascara, type Mascara } from './mascaras.js';
+export { reduzirFoto } from './reduzir-foto.js';
 export {
   Aviso,
   Carregando,

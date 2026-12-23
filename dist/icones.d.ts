@@ -10,3 +10,7 @@ export declare const IconeAnterior: () => import("react").JSX.Element;
 export declare const IconeProxima: () => import("react").JSX.Element;
 export declare const IconeCarregando: () => import("react").JSX.Element;
 export declare const IconePasta: () => import("react").JSX.Element;
+export declare const IconeMenu: () => import("react").JSX.Element;
+export declare const IconeCalendario: () => import("react").JSX.Element;
+export declare const IconeEnviar: () => import("react").JSX.Element;
+export declare const IconeArquivo: () => import("react").JSX.Element;

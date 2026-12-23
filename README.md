@@ -3,7 +3,7 @@
 A base comum para os sistemas da Prefeitura, novos ou que já existem. Ela reúne duas
 coisas: como as telas devem parecer e se comportar, e como manter um sistema rápido.
 
-> **Versão 0.2, em teste.** Já dá para usar, mas nomes e medidas ainda podem mudar até a
+> **Versão 0.3, em teste.** Já dá para usar, mas nomes e medidas ainda podem mudar até a
 > versão 1.0.
 
 ## Por onde começar
@@ -11,8 +11,7 @@ coisas: como as telas devem parecer e se comportar, e como manter um sistema rá
 - **Vou criar um sistema:** [guia do projeto novo](docs/projeto-novo.md)
 - **Meu sistema já existe:** [guia do projeto existente](docs/projeto-existente.md)
 - **Meu sistema usa React:** [componentes prontos](docs/react.md)
-- **Quero ver como fica:** baixe o repositório e abra `exemplos/perfis.html` no navegador.
-  Para ver todos os componentes, rode `npm install` e `npm run exemplo`
+- **Quero ver como fica:** [site com os exemplos](https://lucasrveni.github.io/design-system/)
 
 ## O que tem aqui
 
@@ -30,6 +29,7 @@ coisas: como as telas devem parecer e se comportar, e como manter um sistema rá
 | [Linguagem](docs/linguagem.md) | Como escrever na tela |
 | [Acessibilidade](docs/acessibilidade.md) | O mínimo para todos conseguirem usar |
 | [Desempenho e escala](docs/desempenho.md) | Metas, listas, cache, filas e monitoramento |
+| [Medir o desempenho](docs/medir-desempenho.md) | Ensaio de carga e peso das páginas, prontos para usar |
 | [Decisões](docs/decisoes.md) | O que foi escolhido e o que falta |
 
 As regras valem para qualquer tecnologia. Os tokens (cores, tamanhos e espaços com nome) e
@@ -61,7 +61,13 @@ Mudou um componente? Gere de novo a pasta `dist`, que vai junto no commit:
 npm run gerar
 ```
 
-Antes de enviar, confira tipos, contraste, documentação e componentes:
+Para ver o site de exemplos no seu computador, rode e abra `exemplos/saida/index.html`:
+
+```bash
+npm run exemplo
+```
+
+Antes de enviar, confira tipos, contraste, documentação, componentes e medições:
 
 ```bash
 npm run tipos && npm test

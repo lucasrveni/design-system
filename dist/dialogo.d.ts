@@ -8,6 +8,15 @@ interface PropsJanela {
     /** Os botões. O principal vem por último. */
     acoes?: ReactNode;
 }
+/**
+ * Usa o <dialog> do navegador, que já prende o foco, trava o resto da página e devolve o
+ * foco ao botão de origem. Como ele fica no mesmo lugar do HTML, herda o perfil e o tema.
+ */
+export declare function Janela({ aberto, aoFechar, titulo, descricao, children, acoes, className, confirmacao, travada, }: PropsJanela & {
+    className: string;
+    confirmacao?: boolean;
+    travada?: boolean;
+}): import("react").JSX.Element;
 export type PropsDialogo = PropsJanela;
 /** Uma tarefa curta, sem sair da tela. */
 export declare function Dialogo(props: PropsDialogo): import("react").JSX.Element;

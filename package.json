@@ -1,6 +1,6 @@
 {
   "name": "design-system-prefeitura",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Base de design e de desempenho para os sistemas da Prefeitura",
   "type": "module",
@@ -21,10 +21,14 @@
     "./base.css": "./tokens/base.css",
     "./tailwind.css": "./tokens/tailwind.css"
   },
+  "bin": {
+    "ds-desempenho": "desempenho/ds-desempenho.mjs"
+  },
   "files": [
     "dist",
     "tokens",
     "componentes/componentes.css",
+    "desempenho",
     "licencas"
   ],
   "scripts": {

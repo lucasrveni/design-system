@@ -16,7 +16,7 @@ São o ponto de partida. Cada sistema ajusta as suas e anota no
 
 **Meta sem medição é só desejo.** Ao lado de cada uma, escreva como e quando foi medida.
 Meça em máquina parecida com a de produção: o computador de quem desenvolve costuma ser
-bem mais rápido.
+bem mais rápido. As ferramentas estão em [Medir o desempenho](medir-desempenho.md).
 
 ## Listas e buscas
 
@@ -43,8 +43,9 @@ bem mais rápido.
 
 ## Páginas e arquivos
 
-- Cada página carrega só o que usa.
-- Foto de celular é reduzida antes do envio, para uns 2.000 px no lado maior.
+- Cada página carrega só o que usa. O limite de partida é 500 KB na primeira visita.
+- Foto de celular é reduzida antes do envio, para uns 2.000 px no lado maior. Em
+  JavaScript, use `reduzirFoto`.
 - Listas mostram miniaturas.
 
 ## Servidor dividido
@@ -70,5 +71,5 @@ a sua verificação.
 
 ## Antes de um pico
 
-Faça um ensaio com a quantidade de gente esperada e um pouco mais. Anote o resultado no
-documento do sistema.
+Faça um [ensaio](medir-desempenho.md#ensaio-de-carga) com a quantidade de gente esperada e um
+pouco mais. Anote o resultado no documento do sistema.

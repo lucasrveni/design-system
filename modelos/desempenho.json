@@ -1,0 +1,25 @@
+{
+  "endereco": "http://localhost:3000",
+  "cabecalhos": {},
+  "carga": {
+    "pessoas": 50,
+    "subida": 30,
+    "duracao": 120,
+    "pausa": [1, 5],
+    "metaMs": 300,
+    "metaErros": 1,
+    "passos": [
+      { "nome": "Lista de pedidos", "caminho": "/pedidos?pagina=1" },
+      { "nome": "Um pedido", "caminho": "/pedidos/1" },
+      { "nome": "Relatório", "caminho": "/relatorio", "metaMs": 1000 }
+    ]
+  },
+  "paginas": {
+    "metaKB": 500,
+    "metaSegundos": 2,
+    "lista": [
+      { "nome": "Início", "caminho": "/" },
+      { "nome": "Consulta", "caminho": "/consulta" }
+    ]
+  }
+}

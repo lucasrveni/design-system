@@ -1,0 +1,63 @@
+/* Só a arrumação do site de exemplos. */
+.exemplo-pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-espaco-blocos);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.exemplo-pagina h1,
+.exemplo-pagina p {
+  margin: 0;
+}
+
+.exemplo-pagina h1 {
+  outline: none;
+}
+
+.exemplo-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--ds-espaco-16);
+}
+
+.exemplo-pilha {
+  display: grid;
+  gap: var(--ds-espaco-24);
+}
+
+.exemplo-lista {
+  display: grid;
+  gap: var(--ds-espaco-8);
+  margin: 0;
+  padding-left: var(--ds-espaco-24);
+}
+
+.exemplo-nota {
+  color: var(--ds-texto-apoio);
+  font-size: var(--ds-texto-14);
+}
+
+.exemplo-codigo summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--ds-link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.exemplo-codigo summary:focus-visible,
+.exemplo-codigo pre:focus-visible {
+  outline: var(--ds-foco);
+  outline-offset: var(--ds-foco-distancia);
+}
+
+.exemplo-codigo pre {
+  margin: 0;
+  padding: var(--ds-espaco-16);
+  border-radius: var(--ds-canto-campo);
+  background: var(--ds-fundo-suave);
+  font: 400 var(--ds-texto-14) / 1.5 var(--ds-fonte-codigo);
+  overflow-x: auto;
+}

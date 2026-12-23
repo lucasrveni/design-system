@@ -18,3 +18,7 @@ export const IconeAnterior = icone(_jsx("path", { d: "m15 18-6-6 6-6" }));
 export const IconeProxima = icone(_jsx("path", { d: "m9 18 6-6-6-6" }));
 export const IconeCarregando = icone(_jsx("path", { d: "M21 12a9 9 0 1 1-6.219-8.56" }));
 export const IconePasta = icone(_jsx("path", { d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" }));
+export const IconeMenu = icone(_jsx("path", { d: "M4 5h16M4 12h16M4 19h16" }));
+export const IconeCalendario = icone(_jsxs(_Fragment, { children: [_jsx("rect", { x: "3", y: "3", width: "18", height: "18", rx: "2" }), _jsx("path", { d: "M8 2v3M16 2v3M3 9h18" })] }));
+export const IconeEnviar = icone(_jsx("path", { d: "M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }));
+export const IconeArquivo = icone(_jsx("path", { d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8" }));
