@@ -8,6 +8,7 @@ import { ErroDeUso, exigirLista, montarEndereco, numero, tabelaMarkdown } from '
 const REDE_4G = { offline: false, latency: 170, downloadThroughput: 9e6 / 8, uploadThroughput: 9e6 / 8 };
 const LENTIDAO = 4;
 const VEZES = 3;
+const ESPERA_MAXIMA = 20_000;
 
 /** O Playwright vem do projeto que está sendo medido. */
 async function abrirNavegador() {
@@ -28,6 +29,20 @@ async function abrirNavegador() {
   );
 }
 
+/**
+ * Espera a página terminar: nada baixando, processador livre e nenhum pedido novo em meio
+ * segundo. Só olhar a rede não basta: num computador lento, ela para enquanto o código roda,
+ * e o que ele ainda vai pedir ficaria de fora. Página que nunca para é medida no limite.
+ */
+async function esperarTerminar(pagina, rede) {
+  const limite = performance.now() + ESPERA_MAXIMA;
+  let pedidos;
+  do {
+    pedidos = rede.pedidos;
+    await pagina.evaluate(() => new Promise((pronto) => requestIdleCallback(() => setTimeout(pronto, 500))));
+  } while ((rede.pedidos !== pedidos || rede.abertos.size > 0) && performance.now() < limite);
+}
+
 /** Abre a página como na primeira visita: sem nada guardado. */
 async function abrir(navegador, endereco, cabecalhos) {
   const contexto = await navegador.newContext({
@@ -44,10 +59,17 @@ async function abrir(navegador, endereco, cabecalhos) {
       );
     }
     const rede = await contexto.newCDPSession(pagina);
+    const andamento = { pedidos: 0, abertos: new Set() };
+    rede.on('Network.requestWillBeSent', ({ requestId }) => {
+      andamento.pedidos += 1;
+      andamento.abertos.add(requestId);
+    });
+    rede.on('Network.loadingFailed', ({ requestId }) => andamento.abertos.delete(requestId));
     const tipos = new Map();
     const pesos = {};
     rede.on('Network.responseReceived', ({ requestId, type }) => tipos.set(requestId, type));
     rede.on('Network.loadingFinished', ({ requestId, encodedDataLength }) => {
+      andamento.abertos.delete(requestId);
       const tipo = tipos.get(requestId) ?? 'Other';
       pesos[tipo] = (pesos[tipo] ?? 0) + encodedDataLength / 1024;
     });
@@ -59,11 +81,12 @@ async function abrir(navegador, endereco, cabecalhos) {
         window.__maiorConteudo = lista.getEntries().at(-1).startTime;
       }).observe({ type: 'largest-contentful-paint', buffered: true });
     });
-    const resposta = await pagina.goto(endereco, { waitUntil: 'networkidle', timeout: 60_000 });
+    const resposta = await pagina.goto(endereco, { timeout: 60_000 });
     if (!resposta.ok()) throw new ErroDeUso(`${endereco} respondeu ${resposta.status()}.`);
     if (new URL(pagina.url()).pathname !== new URL(endereco).pathname) {
       throw new ErroDeUso(`${endereco} levou para outra página: ${new URL(pagina.url()).pathname}.`);
     }
+    await esperarTerminar(pagina, andamento);
     const tempo = await pagina.evaluate(() => window.__maiorConteudo);
     return { pesos, total: Object.values(pesos).reduce((a, b) => a + b, 0), tempo: (tempo ?? NaN) / 1000 };
   } finally {

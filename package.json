@@ -35,7 +35,7 @@
     "gerar": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc",
     "tipos": "tsc --noEmit -p testes/tsconfig.json && tsc --noEmit -p testes/react18/tsconfig.json",
     "exemplo": "node exemplos/montar.mjs",
-    "test": "node --test testes/*.test.mjs"
+    "test": "node --test testes/*.test.mjs && node --test testes/site.mjs"
   },
   "peerDependencies": {
     "react": ">=18"

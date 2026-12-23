@@ -37,7 +37,7 @@ export function testarComponentes(versao, react) {
         const contexto = await navegador.newContext({ viewport: { width: 1280, height: 900 }, ...opcoes });
         try {
           const pagina = await contexto.newPage();
-          pagina.setDefaultTimeout(5000);
+          pagina.setDefaultTimeout(15_000);
           const queixas = [];
           pagina.on('console', (m) => ['error', 'warning'].includes(m.type()) && queixas.push(m.text()));
           pagina.on('pageerror', (erro) => queixas.push(erro.message));
@@ -49,6 +49,21 @@ export function testarComponentes(versao, react) {
           await contexto.close();
         }
       });
+    }
+
+    /** Segura as esperas do exemplo que duram `ms`, para o teste não correr contra o relógio. */
+    async function segurar(pagina, ms) {
+      await pagina.evaluate((alvo) => {
+        const original = window.setTimeout;
+        const presas = [];
+        window.setTimeout = (funcao, tempo, ...resto) =>
+          tempo === alvo ? presas.push(funcao) : original(funcao, tempo, ...resto);
+        window.__soltar = () => {
+          window.setTimeout = original;
+          presas.forEach((funcao) => funcao());
+        };
+      }, ms);
+      return () => pagina.evaluate(() => window.__soltar());
     }
 
     async function semProblemas(pagina, onde) {
@@ -178,19 +193,27 @@ export function testarComponentes(versao, react) {
     cenario('o envio recusa o que não serve e deixa tirar', 'campos', async ({ pagina, botao, foco }) => {
       const campo = pagina.getByLabel('Documentos');
       const arquivo = (name, tamanho) => ({ name, mimeType: 'application/octet-stream', buffer: Buffer.alloc(tamanho) });
-      await campo.setInputFiles([arquivo('foto.bmp', 10), arquivo('grande.pdf', 11 * 1024 * 1024), arquivo('rg.pdf', 2048)]);
+      // Criados na própria página: passar 11 MB pelo teste demora em computador ocupado.
+      await campo.evaluate((e, lista) => {
+        const escolha = new DataTransfer();
+        for (const [nome, tamanho] of lista) escolha.items.add(new File([new Uint8Array(tamanho)], nome));
+        e.files = escolha.files;
+        e.dispatchEvent(new Event('change', { bubbles: true }));
+      }, [['foto.bmp', 10], ['grande.pdf', 11 * 1024 * 1024], ['rg.pdf', 2048]]);
       const recusas = pagina.getByRole('alert');
       await recusas.getByText('"foto.bmp" não é de um tipo aceito.').waitFor();
       await recusas.getByText('"grande.pdf" tem 11 MB. O limite é 10 MB.').waitFor();
-      await campo.setInputFiles([arquivo('casa.jpg', 3 * 1024 * 1024)]);
+      await campo.setInputFiles([arquivo('casa.jpg', 2048)]);
       await pagina.getByText('2 arquivos escolhidos').waitFor();
       assert.equal(await recusas.textContent(), '');
       await botao('Tirar rg.pdf').click();
       await pagina.getByText('1 arquivo escolhido', { exact: true }).waitFor();
       assert.ok(await campo.evaluate((e) => e === document.activeElement), 'o foco vai para o campo');
+      const soltar = await segurar(pagina, 200);
       await botao('Enviar documentos').click();
       await pagina.getByRole('progressbar', { name: 'Envio' }).waitFor();
       await pagina.getByText('Enviando. Não feche esta página.').waitFor();
+      await soltar();
       await pagina.getByText('casa.jpg').waitFor({ state: 'detached' });
     });
 
@@ -295,10 +318,15 @@ export function testarComponentes(versao, react) {
       assert.equal(await foco(), 'Voltar');
       await pagina.mouse.click(5, 5);
       assert.ok(await dialogo.isVisible());
+      const soltar = await segurar(pagina, 800);
       await dialogo.getByRole('button', { name: 'Publicar lista' }).click();
       await pagina.keyboard.press('Escape');
       await pagina.keyboard.press('Escape');
+      // No segundo Esc seguido, o navegador fecha por conta própria, e o diálogo reabre em seguida.
+      await dialogo.waitFor();
+      await pagina.waitForTimeout(200);
       assert.ok(await dialogo.isVisible(), 'espera a resposta mesmo com Esc');
+      await soltar();
       await dialogo.waitFor({ state: 'hidden' });
       await pagina.getByText('Lista publicada').waitFor();
     });

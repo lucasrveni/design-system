@@ -1,3 +1,5 @@
+// Roda depois dos outros, sozinho: com o computador ocupado, o tempo medido sairia errado.
+
 import assert from 'node:assert/strict';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';

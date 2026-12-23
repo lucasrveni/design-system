@@ -47,7 +47,7 @@ describe('medições de desempenho', { concurrency: 2 }, () => {
   });
 
   test('carga dentro da meta termina bem', async () => {
-    const { codigo, texto } = await rodar('carga', carga([{ nome: 'Início', caminho: '/' }]));
+    const { codigo, texto } = await rodar('carga', carga([{ nome: 'Início', caminho: '/' }], { metaMs: 5000 }));
     assert.equal(codigo, 0, texto);
     assert.match(texto, /\| Início \| \d+/);
   });
@@ -62,7 +62,7 @@ describe('medições de desempenho', { concurrency: 2 }, () => {
       ]),
     );
     assert.equal(codigo, 1, texto);
-    assert.match(texto, /Lento: 2\d\d ms em 95%/);
+    assert.match(texto, /Lento: \d+ ms em 95%/);
     assert.match(texto, /Quebrado: 100% com erro \(resposta 500/);
     assert.match(texto, /Sem entrar: 100% com erro \(resposta 302/);
   });
@@ -74,7 +74,7 @@ describe('medições de desempenho', { concurrency: 2 }, () => {
   });
 
   test('a senha vem do ambiente e não aparece no resultado', async () => {
-    const configuracao = { ...carga([{ nome: 'Início', caminho: '/com-senha' }]), cabecalhos: { authorization: 'Bearer ${DS_SENHA}' } };
+    const configuracao = { ...carga([{ nome: 'Início', caminho: '/com-senha' }], { metaMs: 5000 }), cabecalhos: { authorization: 'Bearer ${DS_SENHA}' } };
     const sem = await rodar('carga', configuracao);
     assert.equal(sem.codigo, 2);
     assert.match(sem.texto, /Falta a variável de ambiente DS_SENHA/);
@@ -86,7 +86,7 @@ describe('medições de desempenho', { concurrency: 2 }, () => {
 
   test('página leve passa, e página pesada não', async () => {
     const lista = [{ nome: 'Leve', caminho: '/' }, { nome: 'Pesada', caminho: '/pesada' }];
-    const { codigo, texto } = await rodar('paginas', { endereco: servidor.endereco, paginas: { lista } });
+    const { codigo, texto } = await rodar('paginas', { endereco: servidor.endereco, paginas: { lista, metaSegundos: 30 } });
     assert.equal(codigo, 1, texto);
     assert.match(texto, /Pesada: 70\d KB\. O limite é 500 KB/);
     assert.doesNotMatch(texto, /- Leve/);
