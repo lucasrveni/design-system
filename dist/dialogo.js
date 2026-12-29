@@ -3,7 +3,7 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 import { useEffect, useId, useRef, useState } from 'react';
 import { Botao } from './botao.js';
 import { IconeFechar } from './icones.js';
-import { classes, useEfeitoDeLayout } from './util.js';
+import { classes, depoisDaTransicao, useEfeitoDeLayout } from './util.js';
 const PRIMEIRO_CAMPO = ['input:not([type=hidden])', 'select', 'textarea'].map((c) => `${c}:not(:disabled)`).join();
 /**
  * Usa o <dialog> do navegador, que já prende o foco, trava o resto da página e devolve o
@@ -13,10 +13,20 @@ export function Janela({ aberto, aoFechar, titulo, descricao, children, acoes, c
     const janela = useRef(null);
     const apertouFora = useRef(false);
     const id = useId();
+    // O conteúdo fica até a saída terminar. `vez` faz cada abertura começar do zero.
+    const [cena, definirCena] = useState({ aberto, presente: aberto, vez: 0 });
+    if (aberto !== cena.aberto) {
+        definirCena({ aberto, presente: true, vez: aberto ? cena.vez + 1 : cena.vez });
+    }
+    const ultimo = useRef(null);
     useEfeitoDeLayout(() => {
         const elemento = janela.current;
-        if (!aberto || !elemento)
-            return;
+        if (!aberto) {
+            // Está saindo: ninguém clica nem entra com o Tab.
+            elemento.inert = true;
+            return depoisDaTransicao(elemento, () => definirCena((atual) => (atual.presente ? { ...atual, presente: false } : atual)));
+        }
+        elemento.inert = false;
         elemento.showModal();
         // O navegador escolheria o primeiro item, que pode ser o botão de ajuda do rótulo.
         elemento.querySelector(PRIMEIRO_CAMPO)?.focus();
@@ -26,6 +36,12 @@ export function Janela({ aberto, aoFechar, titulo, descricao, children, acoes, c
         if (!travada)
             aoFechar();
     }
+    const conteudo = (_jsxs("div", { className: "ds-janela", children: [_jsx("h2", { id: `${id}-titulo`, className: "ds-janela-titulo", children: titulo }), descricao ? _jsx("div", { id: `${id}-descricao`, children: descricao }) : null, children, acoes ? _jsx("div", { className: "ds-janela-acoes", children: acoes }) : null, confirmacao ? null : (_jsx("button", { type: "button", className: "ds-fechar ds-janela-fechar", "aria-label": "Fechar", onClick: pedirParaFechar, children: _jsx(IconeFechar, {}) }))] }, cena.vez));
+    // Ao fechar, o sistema costuma limpar os dados. A saída mostra o que estava na tela.
+    useEfeitoDeLayout(() => {
+        if (aberto)
+            ultimo.current = conteudo;
+    });
     const clicouNoFundo = (evento) => evento.target === janela.current;
     return (_jsx("dialog", { ref: janela, className: className, role: confirmacao ? 'alertdialog' : undefined, "aria-labelledby": `${id}-titulo`, "aria-describedby": descricao ? `${id}-descricao` : undefined, 
         // Esc, ou o gesto de voltar no celular.
@@ -50,7 +66,7 @@ export function Janela({ aberto, aoFechar, titulo, descricao, children, acoes, c
         }, onClick: (evento) => {
             if (!confirmacao && apertouFora.current && clicouNoFundo(evento))
                 pedirParaFechar();
-        }, children: aberto ? (_jsxs("div", { className: "ds-janela", children: [_jsx("h2", { id: `${id}-titulo`, className: "ds-janela-titulo", children: titulo }), descricao ? _jsx("div", { id: `${id}-descricao`, children: descricao }) : null, children, acoes ? _jsx("div", { className: "ds-janela-acoes", children: acoes }) : null, confirmacao ? null : (_jsx("button", { type: "button", className: "ds-fechar ds-janela-fechar", "aria-label": "Fechar", onClick: pedirParaFechar, children: _jsx(IconeFechar, {}) }))] })) : null }));
+        }, children: aberto ? conteudo : cena.presente ? ultimo.current : null }));
 }
 /** Uma tarefa curta, sem sair da tela. */
 export function Dialogo(props) {

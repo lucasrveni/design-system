@@ -1,19 +1,28 @@
 'use client';
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { IconeCerto, IconeFechar } from './icones.js';
+import { depoisDaTransicao } from './util.js';
 const Contexto = createContext(null);
 const DURACAO = 5000;
 function Item({ texto, aoFechar }) {
     const [parado, definirParado] = useState(false);
+    const caixa = useRef(null);
+    const sair = useCallback(() => {
+        const elemento = caixa.current;
+        if (!elemento)
+            return;
+        elemento.dataset.saindo = '';
+        depoisDaTransicao(elemento, aoFechar);
+    }, [aoFechar]);
     // Com o ponteiro ou o foco em cima, espera: a pessoa está lendo.
     useEffect(() => {
         if (parado)
             return;
-        const espera = setTimeout(aoFechar, DURACAO);
+        const espera = setTimeout(sair, DURACAO);
         return () => clearTimeout(espera);
-    }, [parado, aoFechar]);
-    return (_jsxs("div", { className: "ds-aviso-rapido ds-tom-sucesso", onMouseEnter: () => definirParado(true), onMouseLeave: () => definirParado(false), onFocus: () => definirParado(true), onBlur: () => definirParado(false), children: [_jsx(IconeCerto, {}), _jsx("span", { children: texto }), _jsx("button", { type: "button", className: "ds-fechar", "aria-label": "Fechar aviso", onClick: aoFechar, children: _jsx(IconeFechar, {}) })] }));
+    }, [parado, sair]);
+    return (_jsxs("div", { ref: caixa, className: "ds-aviso-rapido ds-tom-sucesso", onMouseEnter: () => definirParado(true), onMouseLeave: () => definirParado(false), onFocus: () => definirParado(true), onBlur: () => definirParado(false), children: [_jsx(IconeCerto, {}), _jsx("span", { children: texto }), _jsx("button", { type: "button", className: "ds-fechar", "aria-label": "Fechar aviso", onClick: sair, children: _jsx(IconeFechar, {}) })] }));
 }
 /** Fica uma vez só, em volta do sistema. Quem mostra o aviso é o `useAvisoRapido`. */
 export function AvisosRapidos({ children }) {

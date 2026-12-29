@@ -53,7 +53,6 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--ds-duracao);
 }
 
 .ds-botao-pequeno {
@@ -613,6 +612,7 @@
 
 .ds-dialogo:not([open]) {
   display: none;
+  pointer-events: none;
 }
 
 .ds-dialogo::backdrop {
@@ -1209,6 +1209,106 @@ html:has(.ds-estrutura) {
 
 /* ---------- Movimento ---------- */
 
+/* Resposta ao ponteiro e ao toque. */
+.ds-botao,
+.ds-fechar,
+.ds-ajuda-botao,
+.ds-entrada,
+.ds-envio-area,
+.ds-menu-item {
+  transition-duration: var(--ds-duracao-rapida);
+  transition-property: background-color, border-color, color, translate;
+}
+
+.ds-botao:active:not(:disabled, [aria-disabled='true']) {
+  translate: 0 1px;
+}
+
+/* O que aparece com a página já aberta: erro de campo, conteúdo que terminou de carregar. */
+.ds-aparecer,
+.ds-campo-erro,
+.ds-grafico-tabela[open] > .ds-tabela-moldura {
+  animation: ds-aparecer var(--ds-duracao) var(--ds-curva);
+}
+
+/*
+ * Janelas, ajuda e aviso rápido. O display e o overlay entram na lista para a peça
+ * continuar na tela até a saída terminar. Navegador antigo abre e fecha sem transição.
+ */
+.ds-dialogo,
+.ds-dialogo::backdrop,
+.ds-ajuda-cartao[popover],
+.ds-aviso-rapido {
+  transition-duration: var(--ds-duracao);
+  transition-property: opacity, translate, display, overlay;
+  transition-timing-function: var(--ds-curva);
+  transition-behavior: allow-discrete;
+}
+
+.ds-dialogo:not([open]),
+.ds-dialogo:not([open])::backdrop,
+.ds-ajuda-cartao[popover]:not(:popover-open),
+.ds-aviso-rapido[data-saindo] {
+  opacity: 0;
+  transition-duration: var(--ds-duracao-rapida);
+}
+
+.ds-dialogo {
+  --_origem: 0 16px;
+
+  z-index: var(--ds-camada-dialogo);
+}
+
+/* O que vem da borda só desliza: transparente, o texto se misturaria com o da página. */
+.ds-gaveta {
+  --_origem: -100% 0;
+  --_sumida: 1;
+}
+
+@media (min-width: 640px) {
+  .ds-painel {
+    --_origem: 100% 0;
+    --_sumida: 1;
+  }
+}
+
+.ds-dialogo:not([open]) {
+  opacity: var(--_sumida, 0);
+  translate: var(--_origem);
+}
+
+.ds-aviso-rapido[data-saindo] {
+  translate: 0 8px;
+}
+
+@starting-style {
+  .ds-dialogo[open] {
+    opacity: var(--_sumida, 0);
+    translate: var(--_origem);
+  }
+
+  .ds-dialogo[open]::backdrop {
+    opacity: 0;
+  }
+
+  .ds-ajuda-cartao:popover-open {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+
+  .ds-aviso-rapido {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes ds-aparecer {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
 @keyframes ds-girar {
   to {
     transform: rotate(360deg);
@@ -1221,11 +1321,14 @@ html:has(.ds-estrutura) {
   }
 }
 
+/* As durações já são zero nos tokens. Aqui param as que se repetem. */
 @media (prefers-reduced-motion: reduce) {
-  .ds-botao,
   .ds-botao .ds-icone,
   .ds-carregando-linha {
     animation: none !important;
-    transition: none !important;
+  }
+
+  .ds-botao:active {
+    translate: none !important;
   }
 }

@@ -3,7 +3,7 @@
 A base comum para os sistemas da Prefeitura, novos ou que já existem. Ela reúne duas
 coisas: como as telas devem parecer e se comportar, e como manter um sistema rápido.
 
-> **Versão 0.3, em teste.** Já dá para usar, mas nomes e medidas ainda podem mudar até a
+> **Versão 0.4, em teste.** Já dá para usar, mas nomes e medidas ainda podem mudar até a
 > versão 1.0.
 
 ## Por onde começar
@@ -20,7 +20,7 @@ coisas: como as telas devem parecer e se comportar, e como manter um sistema rá
 | [Perfis](docs/perfis.md) | Qual a diferença entre tela pública e tela interna |
 | [Cores](docs/cores.md) | Qual cor usar em cada caso |
 | [Modo escuro](docs/modo-escuro.md) | Como ligar e o que conferir antes |
-| [Texto e espaço](docs/texto-e-espaco.md) | Fontes, tamanhos, espaços, cantos e ícones |
+| [Texto e espaço](docs/texto-e-espaco.md) | Fontes, tamanhos, espaços, ícones e movimento |
 | [Componentes](docs/componentes.md) | Quando usar botão, diálogo, aviso, painel |
 | [React](docs/react.md) | Os componentes prontos e como usar |
 | [Formulários](docs/formularios.md) | Como pedir informação sem confundir |

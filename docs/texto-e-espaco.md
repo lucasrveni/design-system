@@ -48,4 +48,29 @@ significado só no sistema inteiro. Botão só com ícone precisa de nome para o
 
 ## Movimento
 
-Até 200 ms, e desligado para quem pediu menos movimento no aparelho. Gráfico não anima.
+O movimento explica o que mudou: de onde a janela veio, o que acabou de aparecer. Nunca
+enfeita nem faz esperar.
+
+| Token | Valor | Para |
+|---|---|---|
+| `--ds-duracao-rapida` | 120 ms | Mudar de cor, e sair da tela |
+| `--ds-duracao` | 200 ms | Entrar na tela |
+| `--ds-curva` | Começa rápido e freia | Tudo que muda de lugar |
+
+Os [componentes](react.md) já fazem isso. No que é seu:
+
+- Use os tokens. Quem pediu menos movimento no aparelho recebe duração zero, sem você fazer
+  nada.
+- Anime só `opacity`, `translate` e cor. Mudar altura ou largura engasga em celular simples.
+- Conteúdo que terminou de carregar entra com a classe `ds-aparecer`.
+- **Gráfico não anima.** Enquanto a barra cresce, ela mostra um valor errado.
+- Nada pisca nem se mexe sem parar, fora o sinal de que está carregando.
+
+O sistema recarrega a cada página? Este trecho de CSS suaviza a troca. Navegador antigo
+ignora:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+```

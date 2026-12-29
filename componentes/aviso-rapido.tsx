@@ -1,8 +1,9 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { IconeCerto, IconeFechar } from './icones.js';
+import { depoisDaTransicao } from './util.js';
 
 type Avisar = (texto: string) => void;
 
@@ -11,16 +12,25 @@ const DURACAO = 5000;
 
 function Item({ texto, aoFechar }: { texto: string; aoFechar: () => void }) {
   const [parado, definirParado] = useState(false);
+  const caixa = useRef<HTMLDivElement>(null);
+
+  const sair = useCallback(() => {
+    const elemento = caixa.current;
+    if (!elemento) return;
+    elemento.dataset.saindo = '';
+    depoisDaTransicao(elemento, aoFechar);
+  }, [aoFechar]);
 
   // Com o ponteiro ou o foco em cima, espera: a pessoa está lendo.
   useEffect(() => {
     if (parado) return;
-    const espera = setTimeout(aoFechar, DURACAO);
+    const espera = setTimeout(sair, DURACAO);
     return () => clearTimeout(espera);
-  }, [parado, aoFechar]);
+  }, [parado, sair]);
 
   return (
     <div
+      ref={caixa}
       className="ds-aviso-rapido ds-tom-sucesso"
       onMouseEnter={() => definirParado(true)}
       onMouseLeave={() => definirParado(false)}
@@ -29,7 +39,7 @@ function Item({ texto, aoFechar }: { texto: string; aoFechar: () => void }) {
     >
       <IconeCerto />
       <span>{texto}</span>
-      <button type="button" className="ds-fechar" aria-label="Fechar aviso" onClick={aoFechar}>
+      <button type="button" className="ds-fechar" aria-label="Fechar aviso" onClick={sair}>
         <IconeFechar />
       </button>
     </div>

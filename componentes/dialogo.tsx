@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } f
 
 import { Botao } from './botao.js';
 import { IconeFechar } from './icones.js';
-import { classes, useEfeitoDeLayout } from './util.js';
+import { classes, depoisDaTransicao, useEfeitoDeLayout } from './util.js';
 
 const PRIMEIRO_CAMPO = ['input:not([type=hidden])', 'select', 'textarea'].map((c) => `${c}:not(:disabled)`).join();
 
@@ -36,10 +36,23 @@ export function Janela({
   const janela = useRef<HTMLDialogElement>(null);
   const apertouFora = useRef(false);
   const id = useId();
+  // O conteúdo fica até a saída terminar. `vez` faz cada abertura começar do zero.
+  const [cena, definirCena] = useState({ aberto, presente: aberto, vez: 0 });
+  if (aberto !== cena.aberto) {
+    definirCena({ aberto, presente: true, vez: aberto ? cena.vez + 1 : cena.vez });
+  }
+  const ultimo = useRef<ReactNode>(null);
 
   useEfeitoDeLayout(() => {
-    const elemento = janela.current;
-    if (!aberto || !elemento) return;
+    const elemento = janela.current!;
+    if (!aberto) {
+      // Está saindo: ninguém clica nem entra com o Tab.
+      elemento.inert = true;
+      return depoisDaTransicao(elemento, () => 
+        definirCena((atual) => (atual.presente ? { ...atual, presente: false } : atual)),
+      );
+    }
+    elemento.inert = false;
     elemento.showModal();
     // O navegador escolheria o primeiro item, que pode ser o botão de ajuda do rótulo.
     elemento.querySelector<HTMLElement>(PRIMEIRO_CAMPO)?.focus();
@@ -49,6 +62,26 @@ export function Janela({
   function pedirParaFechar() {
     if (!travada) aoFechar();
   }
+
+  const conteudo = (
+    <div className="ds-janela" key={cena.vez}>
+      <h2 id={`${id}-titulo`} className="ds-janela-titulo">{titulo}</h2>
+      {descricao ? <div id={`${id}-descricao`}>{descricao}</div> : null}
+      {children}
+      {acoes ? <div className="ds-janela-acoes">{acoes}</div> : null}
+      {/* Vem por último para o foco começar no primeiro campo, e não no X. */}
+      {confirmacao ? null : (
+        <button type="button" className="ds-fechar ds-janela-fechar" aria-label="Fechar" onClick={pedirParaFechar}>
+          <IconeFechar />
+        </button>
+      )}
+    </div>
+  );
+
+  // Ao fechar, o sistema costuma limpar os dados. A saída mostra o que estava na tela.
+  useEfeitoDeLayout(() => {
+    if (aberto) ultimo.current = conteudo;
+  });
 
   const clicouNoFundo = (evento: MouseEvent) => evento.target === janela.current;
 
@@ -79,20 +112,7 @@ export function Janela({
         if (!confirmacao && apertouFora.current && clicouNoFundo(evento)) pedirParaFechar();
       }}
     >
-      {aberto ? (
-        <div className="ds-janela">
-          <h2 id={`${id}-titulo`} className="ds-janela-titulo">{titulo}</h2>
-          {descricao ? <div id={`${id}-descricao`}>{descricao}</div> : null}
-          {children}
-          {acoes ? <div className="ds-janela-acoes">{acoes}</div> : null}
-          {/* Vem por último para o foco começar no primeiro campo, e não no X. */}
-          {confirmacao ? null : (
-            <button type="button" className="ds-fechar ds-janela-fechar" aria-label="Fechar" onClick={pedirParaFechar}>
-              <IconeFechar />
-            </button>
-          )}
-        </div>
-      ) : null}
+      {aberto ? conteudo : cena.presente ? ultimo.current : null}
     </dialog>
   );
 }

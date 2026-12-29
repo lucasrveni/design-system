@@ -63,6 +63,8 @@
   --shadow-ds-menu: var(--ds-sombra-menu);
   --shadow-ds-dialogo: var(--ds-sombra-dialogo);
 
+  --ease-ds: var(--ds-curva);
+
   --spacing-ds-controle: var(--ds-altura-controle);
   --spacing-ds-controle-pequeno: var(--ds-altura-controle-pequeno);
   --spacing-ds-celula: var(--ds-respiro-celula);

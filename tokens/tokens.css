@@ -49,9 +49,21 @@
   --ds-camada-menu: 300;
   --ds-camada-aviso-rapido: 400;
 
-  /* Movimento e foco */
+  /* Movimento: a rápida é para cor e saída, a outra para o que entra na tela */
+  --ds-duracao-rapida: 120ms;
   --ds-duracao: 200ms;
+  --ds-curva: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Foco */
   --ds-foco-distancia: 2px;
+}
+
+/* A pessoa pediu menos movimento no aparelho: tudo muda de uma vez. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duracao-rapida: 0ms;
+    --ds-duracao: 0ms;
+  }
 }
 
 /* ---------- Tema claro ---------- */

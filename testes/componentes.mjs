@@ -66,7 +66,15 @@ export function testarComponentes(versao, react) {
       return () => pagina.evaluate(() => window.__soltar());
     }
 
+    /** No meio de uma entrada, a cor e a posição ainda estão pela metade. */
+    const parar = (pagina) =>
+      pagina.evaluate(async () => {
+        const passageiras = document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity);
+        await Promise.allSettled(passageiras.map((a) => a.finished));
+      });
+
     async function semProblemas(pagina, onde) {
+      await parar(pagina);
       await pagina.evaluate(axe);
       const problemas = await pagina.evaluate(async () => {
         const { violations } = await window.axe.run();
@@ -100,6 +108,7 @@ export function testarComponentes(versao, react) {
       for (const rota of PAGINAS) {
         await pagina.evaluate((r) => (location.hash = `#/${r}`), rota);
         await pagina.waitForTimeout(100);
+        await parar(pagina);
         assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth), 390, rota);
         const baixos = await pagina.evaluate(() =>
           [...document.querySelectorAll('button, select, summary, .ds-entrada, .ds-opcao, .ds-menu-item')]
@@ -275,6 +284,44 @@ export function testarComponentes(versao, react) {
       await pagina.mouse.click(5, 5);
       await dialogo.waitFor({ state: 'hidden' });
     });
+
+    const animando = (alvo) => alvo.evaluate((e) => e.getAnimations().length > 0);
+
+    cenario('o diálogo sai aos poucos, com o conteúdo, e já devolve o foco', 'janelas', async ({ pagina, botao }) => {
+      // Lento de propósito, para dar tempo de olhar no meio.
+      await pagina.addStyleTag({ content: ':root { --ds-duracao: 2s; --ds-duracao-rapida: 2s; }' });
+      const dialogo = pagina.locator('dialog', { hasText: 'Trocar o nome' });
+      await botao('Trocar o nome').click();
+      assert.ok(await animando(dialogo), 'entra com transição');
+      await pagina.getByRole('textbox', { name: 'Nome' }).fill('Outro nome');
+      await pagina.keyboard.press('Escape');
+      assert.deepEqual(
+        await dialogo.evaluate((e) => [e.open, e.inert, e.checkVisibility(), e.querySelector('input').value]),
+        [false, true, true, 'Outro nome'],
+      );
+      assert.ok(await botao('Trocar o nome').evaluate((e) => e === document.activeElement), 'o foco não espera');
+
+      // Abrir de novo no meio da saída começa do zero.
+      await pagina.keyboard.press('Enter');
+      const nome = pagina.getByRole('textbox', { name: 'Nome' });
+      assert.equal(await nome.inputValue(), 'Lista de março');
+      await pagina.waitForTimeout(2300);
+      assert.ok(await nome.isVisible(), 'a saída anterior não apaga a nova');
+      await pagina.keyboard.press('Escape');
+      await pagina.locator('dialog .ds-janela').waitFor({ state: 'detached' });
+    });
+
+    cenario('quem pediu menos movimento não vê transição', 'janelas', async ({ pagina, botao }) => {
+      const demora = () =>
+        pagina.evaluate(() =>
+          Math.max(0, ...document.getAnimations().map((a) => a.effect.getComputedTiming().activeDuration)),
+        );
+      await botao('Trocar o nome').click();
+      assert.ok((await demora()) < 1, 'entra na hora');
+      await pagina.keyboard.press('Escape');
+      assert.ok((await demora()) < 1, 'sai na hora');
+      await pagina.locator('dialog .ds-janela').waitFor({ state: 'detached' });
+    }, { reducedMotion: 'reduce' });
 
     cenario('a ajuda abre dentro do diálogo, e o Esc fecha só ela', 'janelas', async ({ pagina, botao }) => {
       await botao('Trocar o nome').click();

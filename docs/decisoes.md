@@ -31,6 +31,7 @@ ficarem claramente diferentes. Elas ainda precisam ser testadas em telas reais.
 | Calendário do campo de data | O do aparelho | A pessoa já conhece, e funciona no celular |
 | Gráficos | Linhas e barras, desenhados aqui | Uma biblioteca de gráficos pesa mais que todo o resto |
 | Medição de carga | Um programa próprio, em Node | Não instala nada, e a configuração é um arquivo simples |
+| Movimento | Só CSS, até 200 ms | Nada para instalar, e navegador antigo só deixa de animar |
 | Pasta `dist` no repositório | Vai junto no commit | Quem instala não precisa gerar nada |
 
 ## O que falta

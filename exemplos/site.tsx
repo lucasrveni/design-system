@@ -177,9 +177,9 @@ function Site() {
       caminho={pagina?.href ?? INICIO.href}
       local={pagina?.rotulo ?? INICIO.rotulo}
       conta={<a href={REPOSITORIO}>GitHub</a>}
-      rodape="Versão 0.3, em teste"
+      rodape="Versão 0.4, em teste"
     >
-      <div className="exemplo-pagina" data-perfil={perfil}>
+      <div key={endereco} className="exemplo-pagina ds-aparecer" data-perfil={perfil}>
         <h1 ref={titulo} tabIndex={-1}>{nome}</h1>
         <div className="exemplo-colunas">
           <Campo rotulo="Perfil">
