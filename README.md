@@ -3,9 +3,6 @@
 A base comum para os sistemas da Prefeitura, novos ou que já existem. Ela reúne duas
 coisas: como as telas devem parecer e se comportar, e como manter um sistema rápido.
 
-> **Versão 0.4, em teste.** Já dá para usar, mas nomes e medidas ainda podem mudar até a
-> versão 1.0.
-
 ## Por onde começar
 
 - **Vou criar um sistema:** [guia do projeto novo](docs/projeto-novo.md)
